@@ -15,6 +15,8 @@
   <a href="#demo"><img src="docs/brand/compose.svg" height="28" alt="Docker Compose"></a>
   <a href="#tour"><img src="docs/brand/interface.svg" height="28" alt="英语、俄语和简体中文"></a>
   <a href="LICENSE"><img src="docs/brand/license.zh-CN.svg" height="28" alt="内部使用许可"></a>
+  <a href="https://github.com/s11va9/polka-workspace/stargazers"><img src="https://img.shields.io/github/stars/s11va9/polka-workspace?style=flat&amp;logo=github&amp;logoColor=fffaf0&amp;label=%E6%98%9F%E6%A0%87&amp;labelColor=263e42&amp;color=95601b" height="28" alt="星标 · GitHub"></a>
+  <a href="https://github.com/s11va9/polka-workspace/releases"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fdownloads%2Fs11va9%2Fpolka-workspace%2Fpolka-source.tar.gz.svg%3FdisplayAssetName%3Dfalse%26label%3Dx&amp;query=concat(substring(%270%27%2C1%2Cnumber(/*/%40aria-label%3D%27x%3A%20no%20releases%20found%27))%2Csubstring-after(/*%5Bnot(%40aria-label%3D%27x%3A%20no%20releases%20found%27)%5D/%40aria-label%2C%27x%3A%20%27))&amp;label=%E4%B8%8B%E8%BD%BD%E9%87%8F&amp;labelColor=263e42&amp;color=187758&amp;style=flat" height="28" alt="下载量 · polka-source.tar.gz"></a>
 </p>
 
 <p align="center">

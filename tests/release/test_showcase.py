@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from urllib.parse import unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 from xml.etree import ElementTree
 
 from scripts.release import source
@@ -119,6 +119,30 @@ class PublicPackage(unittest.TestCase):
                     self.assertNotIn("href", key)
                     self.assertNotIn("url(", value)
 
+    def test_github_counters(self):
+        labels = {"en": ("Stars", "Downloads"), "ru": ("Звёзды", "Скачивания"), "zh-CN": ("星标", "下载量")}
+        for readme, (language, _) in READMES.items():
+            with self.subTest(readme=readme):
+                page = Page((ROOT / readme).read_text(encoding="utf-8"))
+                links = [url for url in page.links if url.endswith("/stargazers")]
+                self.assertEqual(len(links), 1)
+                repo = urlsplit(links[0]).path.removesuffix("/stargazers")
+                self.assertRegex(repo, r"^/[\w.-]+/[\w.-]+$")
+                self.assertIn("https://github.com" + repo + "/releases", page.links)
+                badges = [urlsplit(src) for src, _ in page.images if src.startswith("https://img.shields.io/")]
+                self.assertEqual(len(badges), 2)
+                self.assertEqual(badges[0].path, "/github/stars" + repo)
+                self.assertEqual(badges[1].path, "/badge/dynamic/xml")
+                for badge, label in zip(badges, labels[language]):
+                    self.assertEqual(parse_qs(badge.query)["label"], [label])
+                query = parse_qs(badges[1].query)
+                # Count the source archive only, never its checksum. There are no public downloads
+                # while the first release is a draft. Other errors should remain visible.
+                self.assertEqual(query["url"], [
+                    f"https://img.shields.io/github/downloads{repo}/polka-source.tar.gz.svg?displayAssetName=false&label=x"
+                ])
+                self.assertIn("no releases found", query["query"][0])
+
     def test_readmes_agree_and_every_local_link_ships(self):
         for name in sorted(MANIFEST):
             if not name.endswith(".md"):
@@ -127,10 +151,10 @@ class PublicPackage(unittest.TestCase):
             page = Page(content)
             if name in READMES:
                 self.assertEqual(set(page.links) & READMES.keys(), READMES.keys() - {name})
-                self.assertEqual(len(page.images), 5)
-                self.assertEqual(len({path for path, _ in page.images}), 5)
+                self.assertEqual(len(page.images), 7)
+                self.assertEqual(len({path for path, _ in page.images}), 7)
                 for path, alt in page.images:
-                    self.assertTrue(alt and path.startswith("docs/brand/"))
+                    self.assertTrue(alt and path.startswith(("docs/brand/", "https://img.shields.io/")))
                 for token in ("scripts/dev/bootstrap.sh", "POLKA_DEMO_PASSWORD", "localhost:4173",
                               "alice", "bob", "Codex", "CHANGELOG.md", "LICENSE"):
                     self.assertIn(token, content)
