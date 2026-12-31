@@ -1,0 +1,20 @@
+{
+  "name": "@polka/file-storage",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jobs": "./src/application/lifecycle.ts",
+    "./page-access": "./src/application/page-access.ts",
+    "./template-assets": "./src/application/template-assets.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "catalog:",
+    "@aws-sdk/s3-request-presigner": "catalog:",
+    "@polka/kernel": "workspace:*",
+    "@polka/db": "workspace:*",
+    "@polka/contracts": "workspace:*",
+    "@polka/identity-port": "workspace:*"
+  }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check POLKA snapshot freshness on the independent receiver
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=3min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

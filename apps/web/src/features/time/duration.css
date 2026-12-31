@@ -1,0 +1,43 @@
+.time-duration {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+.time-duration legend {
+  margin-bottom: 5px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.time-duration > div,
+.time-start {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.time-duration input,
+.time-start input {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.time-duration label,
+.time-start label {
+  min-width: 0;
+}
+.time-duration .time-duration-precision {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  color: var(--shell-blue);
+  font-size: 12px;
+}
+.time-duration-precision:hover {
+  text-decoration: underline;
+}

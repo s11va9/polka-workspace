@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="121" height="28" viewBox="0 0 121 28" role="img" aria-label="Internal use">
+  <title>Internal use</title>
+  <rect x=".5" y=".5" width="120" height="27" rx="7" fill="#154a40" stroke="#9fe6c8" stroke-opacity=".44"/>
+  <g transform="translate(9 6)" fill="none" stroke="#9fe6c8" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5.5 2v4.3q0 4-5.5 7-5.5-3-5.5-7V3.5zM5.5 8l1.8 1.8 3.5-3.7"/></g>
+  <text x="71.5" y="18.5" fill="#fffaf0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Internal use</text>
+</svg>

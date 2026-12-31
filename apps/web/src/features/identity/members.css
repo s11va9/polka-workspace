@@ -1,0 +1,247 @@
+.project-people {
+  container: project-people/inline-size;
+}
+.people-total {
+  color: var(--shell-muted);
+  font-size: 12px;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.project-people .people-tools select {
+  max-width: min(100%, 260px);
+}
+.people-list {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 12px;
+}
+.people-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 126px 75px 36px;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--shell-line);
+  min-height: 72px;
+}
+.people-row:last-child {
+  border-bottom: 0;
+}
+.people-row :is(.people-id, .people-teams) {
+  min-width: 0;
+}
+.people-id .person-link {
+  max-width: 100%;
+}
+.people-id small,
+.person-position {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.person-position {
+  display: block;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.people-teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.people-teams button {
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+}
+.polka-shell button.person-team {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.4;
+}
+.people-teams .person-team[aria-pressed="true"] {
+  color: var(--shell-blue);
+  background: color-mix(in srgb, var(--shell-blue) 10%, var(--shell-panel));
+  box-shadow: inset 0 0 0 1px var(--shell-blue);
+}
+.people-role {
+  font-size: 13px;
+  font-weight: 500;
+}
+.people-role[data-role="manager"] {
+  color: var(--shell-accent-ink);
+}
+.people-role[data-role="guest"],
+.people-presence,
+.member-settings {
+  color: var(--shell-muted);
+}
+.people-presence {
+  font-size: 12px;
+}
+.people-presence[data-online="true"] {
+  color: var(--online-green);
+}
+.polka-shell .member-settings[aria-expanded="true"] {
+  background: var(--shell-soft);
+  color: var(--shell-text);
+}
+.people-access {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--shell-line);
+}
+.people-access p {
+  order: 1;
+  width: 100%;
+  margin: 0;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.people-access .member-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.people-access .member-controls form {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 225px) auto;
+  align-items: center;
+}
+.people-access .member-controls form button {
+  min-height: 36px;
+}
+.people-access .member-controls label {
+  display: flex;
+  order: -1;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--shell-muted);
+}
+.polka-shell .people-access .member-controls :is(input, select) {
+  min-width: 0;
+  min-height: 36px;
+  padding-inline-start: 10px;
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+  font-size: 13px;
+  background-color: var(--shell-panel);
+  color: var(--shell-text);
+}
+.people-access .member-remove {
+  margin-inline-start: auto;
+  color: var(--shell-danger);
+}
+.people-empty {
+  padding: 24px;
+  text-align: center;
+}
+@container project-people (max-width:785px) {
+  .people-row {
+    grid-template-columns: minmax(0, 1fr) auto 40px;
+    gap: 7px 10px;
+    padding: 12px 14px;
+  }
+  .people-row .people-role {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .member-settings {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .people-teams {
+    grid-row: 2;
+    grid-column: 1/3;
+  }
+  .people-teams:empty {
+    display: none;
+  }
+  .people-presence {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+  }
+  .people-access .member-controls form {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .project-people .people-search {
+    flex: 1 1 190px;
+  }
+}
+@container project-people (max-width:520px) {
+  .people-row {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 4px;
+    padding: 12px;
+  }
+  .people-id {
+    grid-column: 1;
+  }
+  .people-row .people-role {
+    grid-row: 2;
+    grid-column: 1;
+    margin-left: 47px;
+    font-size: 12px;
+  }
+  .member-settings {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .people-teams {
+    grid-row: 3;
+    grid-column: 1/-1;
+    margin: 4px 0 0 47px;
+  }
+  .people-total {
+    display: none;
+  }
+  .people-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .project-people .people-tools .people-search {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .project-people .people-tools select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .project-people .people-tools select:only-of-type {
+    grid-column: 1/-1;
+  }
+  .people-access .member-controls {
+    width: 100%;
+  }
+  .people-access .member-controls label {
+    width: 100%;
+  }
+  .people-access .member-controls select {
+    flex: 1;
+  }
+  .people-access .member-controls form {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .polka-shell .people-access .member-controls :is(input, select),
+  .polka-shell .people-row [data-slot="button"] {
+    min-height: 42px;
+  }
+  .polka-shell .people-access .member-controls input {
+    font-size: 16px;
+  }
+}

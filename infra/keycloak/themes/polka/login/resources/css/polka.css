@@ -1,0 +1,313 @@
+:root {
+  --polka-ink: #202832;
+  --polka-muted: #6f7b8b;
+  --polka-accent: #805b38;
+  --polka-line: #dde3eb;
+}
+html.login-pf,
+body {
+  min-height: 100%;
+  background: #f7f9fc !important;
+}
+body {
+  background: radial-gradient(ellipse at 15% 80%, #e8dcc880, transparent 60%), #f7f9fc !important;
+  color: var(--polka-ink);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.login-pf-page {
+  padding: 9vh 24px 32px;
+}
+#kc-header {
+  margin: 0 auto 32px;
+  color: var(--polka-ink);
+}
+#kc-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  text-transform: none;
+  font-size: 29px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+#kc-header-wrapper::before {
+  content: "";
+  width: 38px;
+  height: 38px;
+  background: url("../img/polka-logo.svg") center / contain no-repeat;
+}
+.login-pf-page .card-pf {
+  border: 1px solid var(--polka-line);
+  border-radius: 16px;
+  box-shadow: 0 16px 50px #2433490c;
+  padding: 36px 38px;
+  max-width: 440px;
+  margin: 0 auto;
+  background: #fff;
+}
+.login-pf-page .login-pf-header {
+  margin-bottom: 28px;
+}
+h1#kc-page-title {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--polka-ink);
+  letter-spacing: -0.025em;
+}
+.login-pf-page .form-group {
+  margin-bottom: 22px;
+}
+.login-pf-page .control-label,
+.login-pf-page label {
+  color: #546174;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.login-pf-page .pf-c-form-control {
+  height: 44px;
+  border: 1px solid var(--polka-line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--polka-ink);
+  box-shadow: none;
+  background: #fafbfc;
+}
+.login-pf-page .pf-c-form-control:focus {
+  outline: 2px solid #967655;
+  outline-offset: 2px;
+  border-color: #967655;
+  background: #fff;
+}
+.login-pf-page .pf-c-input-group {
+  display: flex;
+  border: 1px solid var(--polka-line);
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.login-pf-page .pf-c-input-group:focus-within {
+  border-color: #967655;
+  outline: 2px solid #967655;
+  outline-offset: 2px;
+  background: #fff;
+}
+.login-pf-page .pf-c-input-group:has(.pf-c-form-control[aria-invalid="true"]) {
+  border-color: #a52f28;
+}
+.login-pf-page .pf-c-input-group .pf-c-form-control {
+  min-width: 0;
+  height: 42px;
+  flex: 1;
+  border: 0;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  background: transparent;
+}
+.login-pf-page .pf-c-input-group .pf-c-button {
+  border: 0;
+  border-left: 1px solid var(--polka-line);
+  border-radius: 0 8px 8px 0;
+  min-width: 44px;
+  height: 42px;
+  background: transparent;
+  color: var(--polka-muted);
+}
+.login-pf-page .pf-c-input-group .pf-c-button:is(:hover, :focus-visible) {
+  background: #eee8df;
+  color: var(--polka-ink);
+  outline: none;
+}
+.login-pf-page .pf-c-button.pf-m-primary {
+  background: var(--polka-accent);
+  background-image: none;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.login-pf-page .pf-c-button.pf-m-primary:hover {
+  background: #69492e;
+}
+.login-pf-page .pf-c-button:focus-visible,
+.login-pf-page a:focus-visible {
+  outline: 3px solid #967655;
+  outline-offset: 3px;
+}
+.login-pf-page a {
+  color: var(--polka-accent);
+  font-size: 13px;
+}
+#kc-info {
+  background: transparent;
+  margin: 0;
+}
+#kc-info-wrapper {
+  padding: 18px 0 0;
+  background: transparent;
+}
+#kc-form-options span,
+.login-pf-page .instruction {
+  color: var(--polka-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+#kc-locale {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+.pf-c-alert {
+  border-radius: 8px;
+  box-shadow: none;
+  margin-bottom: 20px;
+}
+#input-error {
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .login-pf-page {
+    padding: 70px 20px 24px;
+  }
+  .login-pf-page .card-pf {
+    padding: 28px 22px;
+  }
+  #kc-header-wrapper {
+    position: static;
+    font-size: 25px;
+  }
+  #kc-locale {
+    top: 18px;
+    right: 20px;
+  }
+}
+
+.login-pf-page .pf-c-button.pf-m-primary {
+  width: 100%;
+}
+
+.login-pf-page .pf-c-input-group .pf-c-button i {
+  color: inherit;
+}
+
+/* Keep the restart hint inside the account header, including for long usernames. */
+.login-pf-page #kc-username {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-pf-page #kc-attempted-username {
+  min-width: 0;
+  margin-bottom: 0;
+  padding-right: 4px;
+  overflow-wrap: anywhere;
+}
+.login-pf-page #reset-login {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: 8px;
+}
+#reset-login .kc-login-tooltip {
+  position: static;
+}
+#reset-login .kc-tooltip-text {
+  top: auto;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: #fff;
+  background-color: var(--polka-ink);
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 1;
+}
+#reset-login .kc-tooltip-text::after {
+  display: none;
+}
+#reset-login:is(:focus-visible, :hover) .kc-tooltip-text {
+  opacity: 1;
+  visibility: visible;
+}
+.login-pf-page .kc-recovery-codes-warning {
+  margin-bottom: 18px;
+}
+.login-pf-page .kc-recovery-codes-warning .pf-c-alert__description p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--polka-ink);
+  margin: 0;
+}
+.login-pf-page .kc-recovery-codes-list {
+  columns: 2 134px;
+  column-gap: 12px;
+  border: 1px solid var(--polka-line);
+  border-radius: 10px;
+  padding: 12px 10px 6px;
+  background-color: #fafbfc;
+}
+.login-pf-page .kc-recovery-codes-list li {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+.login-pf-page .kc-recovery-codes-list li span {
+  width: 3ch;
+}
+.login-pf-page .kc-recovery-codes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 16px;
+}
+.login-pf-page .kc-recovery-codes-actions .pf-c-button {
+  flex: 1 1 auto;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px;
+  border-radius: 7px;
+  color: var(--polka-accent);
+  background-color: #f7f3ed;
+}
+.login-pf-page .kc-recovery-codes-actions .pf-c-button:hover {
+  background-color: #eee8df;
+}
+.login-pf-page .kc-recovery-codes-actions .pf-c-button i {
+  margin-right: 4px;
+}
+@media (max-width: 385px) {
+  .login-pf-page .kc-recovery-codes-actions .pf-c-button {
+    flex-basis: 100%;
+    min-height: 40px;
+  }
+  .login-pf-page .kc-recovery-codes-list li {
+    font-size: 14px;
+  }
+}

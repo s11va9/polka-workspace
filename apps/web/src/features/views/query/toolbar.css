@@ -1,0 +1,417 @@
+.polka-shell .shell-task-toolbar:has(.task-filter-bar) {
+  display: block;
+  min-width: 0;
+  margin-bottom: 12px;
+  container: task-toolbar / inline-size;
+}
+
+.task-filter-bar {
+  --query-control-height: 34px;
+  --query-active-bg: color-mix(in srgb, var(--shell-accent) 10%, var(--shell-panel));
+  --query-active-line: color-mix(in srgb, var(--shell-accent) 38%, var(--shell-line));
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.query-line {
+  display: grid;
+  grid-template-columns: clamp(166px, 14cqi, 210px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.query-control-group,
+.query-primary,
+.query-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.query-secondary {
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--shell-line);
+}
+
+.polka-shell .task-filter-bar .query-search-field {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 10px;
+  min-height: var(--query-control-height);
+  border: 1px solid var(--shell-line);
+  border-radius: 8px;
+  background: var(--shell-panel);
+  color: var(--shell-muted);
+}
+
+.query-search-field > svg,
+.query-select-wrap > svg {
+  flex: none;
+}
+
+.polka-shell .task-filter-bar .query-search-field input {
+  min-width: 0;
+  height: calc(var(--query-control-height) - 2px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--shell-text);
+  font-size: 13px;
+}
+
+.polka-shell
+  .task-filter-bar
+  :is(.query-search-field, .query-select-wrap, .query-parents):has(:focus-visible) {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 2px;
+}
+
+.polka-shell .task-filter-bar :is(.query-select-wrap select, .query-parents input):focus-visible {
+  outline: none;
+}
+
+.polka-shell
+  .task-filter-bar
+  :is(.query-select-wrap, .query-parents, .query-deadline-trigger, .query-fields-toggle) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--query-control-height);
+  border: 1px solid var(--shell-line);
+  border-radius: 8px;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.polka-shell
+  .task-filter-bar
+  :is(.query-select-wrap, .query-parents, .query-deadline-trigger, .query-fields-toggle):is(
+    :hover,
+    [aria-expanded="true"],
+    :has(select:open)
+  ) {
+  background: var(--shell-soft);
+}
+
+.polka-shell
+  .task-filter-bar
+  :is(.query-select-wrap, .query-parents, .query-deadline-trigger)[data-active="true"] {
+  background: var(--query-active-bg);
+  border-color: var(--query-active-line);
+  color: var(--shell-accent-ink);
+}
+
+.polka-shell .task-filter-bar .query-select-wrap > select {
+  field-sizing: content;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 172px;
+  min-height: calc(var(--query-control-height) - 2px);
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .polka-shell .task-filter-bar .query-select-wrap > select::picker(select) {
+    min-inline-size: min(var(--query-menu-min, 168px), calc(100vw - 16px));
+  }
+  .polka-shell .task-filter-bar .query-select-wrap > select::picker-icon {
+    content: "";
+    inline-size: 6px;
+    block-size: 6px;
+    margin: 0 2px 3px 4px;
+    border-inline-end: 1.4px solid currentColor;
+    border-block-end: 1.4px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .polka-shell .task-filter-bar .query-select-wrap > select:open::picker-icon {
+    transform: rotate(225deg);
+    margin-block: 3px 0;
+  }
+  /* While expanded the keyboard outline belongs to the active option. */
+  .polka-shell .task-filter-bar .query-select-wrap:has(select:open:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--ui-ring);
+  }
+  .polka-shell .task-filter-bar .query-select-wrap option {
+    overflow-wrap: break-word;
+  }
+}
+
+.query-select-wrap > svg {
+  position: absolute;
+  left: 8px;
+  pointer-events: none;
+  color: var(--shell-muted);
+}
+
+.polka-shell .task-filter-bar .query-select-wrap > .query-sort-select {
+  --query-menu-min: 204px;
+  padding-inline-start: 28px;
+}
+
+.polka-shell .task-filter-bar :is(.query-deadline-trigger, .query-parents, .query-fields-toggle) {
+  padding: 4px 9px;
+}
+
+.polka-shell
+  .task-filter-bar
+  .query-secondary
+  :is(.query-select-wrap, .query-parents, .query-fields-toggle):not([data-active="true"]):not(:hover):not(
+    [aria-expanded="true"]
+  ):not(:has(select:open)) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.polka-shell .task-filter-bar .query-parents {
+  cursor: pointer;
+}
+
+.polka-shell .task-filter-bar .query-parents input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--shell-accent-ink);
+  cursor: inherit;
+}
+
+.query-fields-toggle[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.polka-shell .task-filter-bar .query-reset {
+  min-height: var(--query-control-height);
+  width: var(--query-control-height);
+  padding: 0;
+  color: var(--shell-accent-ink);
+  font-size: 12px;
+}
+
+.query-reset:disabled {
+  visibility: hidden;
+}
+
+.query-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: var(--query-control-height);
+  color: var(--shell-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.query-task-count {
+  min-width: 7ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.polka-shell .task-filter-bar .query-actions .board-tools {
+  width: var(--query-control-height);
+  min-height: var(--query-control-height);
+  margin: 0;
+  border-radius: 8px;
+}
+
+.query-custom-fields:not([hidden]),
+.query-view-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--shell-line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--shell-panel) 72%, transparent);
+}
+
+.polka-shell .task-filter-bar .query-field {
+  display: grid;
+  gap: 3px;
+  width: min(100%, var(--query-field-width, 152px));
+  min-width: 0;
+  color: var(--shell-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.query-field > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.polka-shell .task-filter-bar .query-field :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--query-control-height);
+  min-width: 0;
+  max-width: none;
+  padding: 4px 8px;
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  font-size: 12px;
+}
+
+.polka-shell .task-filter-bar .query-field .query-select-wrap {
+  display: flex;
+}
+
+.polka-shell .task-filter-bar .query-field .query-select-wrap select {
+  height: calc(var(--query-control-height) - 2px);
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.polka-shell .task-filter-bar .calendar-mode-field {
+  --query-field-width: 182px;
+}
+
+@container task-toolbar (min-width: 1200px) and (max-width: 1280px) {
+  .query-line {
+    grid-template-columns: 162px minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+  .query-control-group,
+  .query-primary,
+  .query-secondary,
+  .query-actions {
+    gap: 4px;
+  }
+  .query-deadline-trigger[data-active="true"] > svg:last-child {
+    display: none;
+  }
+}
+
+@container task-toolbar (width < 1200px) {
+  .query-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .query-search-field {
+    max-width: 320px;
+  }
+  .query-control-group {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .query-actions {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .query-control-group,
+  .query-primary,
+  .query-secondary,
+  .query-actions {
+    gap: 4px;
+  }
+  .query-secondary {
+    padding-inline-start: 4px;
+  }
+  .polka-shell .task-filter-bar .query-select-wrap > select,
+  .polka-shell .task-filter-bar .query-deadline-trigger {
+    padding-inline-end: 7px;
+  }
+}
+
+/* Keep the search and actions together when the translated controls need a full row. */
+@container task-toolbar (1056px <= width < 1200px) {
+  .query-line:is(:lang(en), :lang(zh)) {
+    grid-template-columns: 162px minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+  .query-line:is(:lang(en), :lang(zh)) :is(.query-control-group, .query-actions) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@container task-toolbar (1000px <= width < 1056px) {
+  .query-line:lang(zh) {
+    grid-template-columns: 162px minmax(0, 1fr) auto;
+  }
+  .query-line:lang(zh) :is(.query-control-group, .query-actions) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@container task-toolbar (max-width: 860px) {
+  .task-filter-bar {
+    --query-control-height: 40px;
+  }
+  .query-line {
+    column-gap: 8px;
+  }
+  .query-control-group,
+  .query-primary,
+  .query-secondary {
+    gap: 4px;
+    flex-wrap: nowrap;
+    flex: none;
+    min-width: max-content;
+  }
+  .query-control-group {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 3px;
+    margin: -3px;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 3px;
+  }
+  .query-control-group :is(.query-primary, .query-secondary) > * {
+    scroll-snap-align: start;
+  }
+  .query-secondary {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .polka-shell .task-filter-bar .query-primary .query-select-wrap > select,
+  .polka-shell .task-filter-bar .query-primary .query-deadline-trigger {
+    padding-inline: 7px;
+  }
+  .polka-shell .task-filter-bar .query-primary .query-deadline-trigger > svg:first-child {
+    display: none;
+  }
+  .query-custom-fields:not([hidden]),
+  .query-view-controls {
+    gap: 6px 8px;
+    padding: 7px 8px;
+  }
+  .polka-shell .task-filter-bar .query-field {
+    flex: 1 1 120px;
+  }
+}

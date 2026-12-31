@@ -1,0 +1,16 @@
+[Unit]
+Description=Validate latest signed POLKA snapshot on recovery host
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=polka-backup
+UMask=0077
+WorkingDirectory=/opt/polka
+EnvironmentFile=/etc/polka/offsite-check.env
+ExecStart=/usr/bin/python3 -B scripts/backup/offsite.py verify polka ${POLKA_STORE} --latest --max-age-minutes ${POLKA_MAX_AGE} --trusted-key ${POLKA_TRUSTED_KEY}
+Nice=15
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=full

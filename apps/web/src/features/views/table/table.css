@@ -1,0 +1,355 @@
+.polka-shell .table-settings {
+  max-width: 560px;
+  width: calc(100vw - 32px);
+  max-height: 85vh;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+}
+.polka-shell .query-column-total {
+  font-size: 11px;
+  color: var(--shell-muted);
+  padding: 0 8px;
+}
+.polka-shell .task-table-section {
+  container: table-section / inline-size;
+  min-width: 0;
+}
+.polka-shell .table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.polka-shell .table-actions > span {
+  margin-right: auto;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.polka-shell .table-actions button {
+  height: 32px;
+  font-size: 12px;
+}
+.polka-shell .task-table-scroll {
+  border: 1px solid var(--shell-line);
+  border-radius: 10px;
+  overflow: auto;
+  background: var(--shell-panel);
+  max-height: calc(100vh - 290px);
+  min-height: 160px;
+}
+.polka-shell .task-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.polka-shell .task-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--shell-soft);
+  text-align: left;
+  font-weight: 500;
+  color: var(--shell-muted);
+  font-size: 12px;
+  border-bottom: 1px solid var(--shell-line);
+  height: 40px;
+  padding: 6px 10px;
+}
+.polka-shell .task-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--shell-line);
+  height: 52px;
+  vertical-align: middle;
+}
+.polka-shell .task-table tr:last-child td {
+  border-bottom: 0;
+}
+.polka-shell .task-table tr.selected td {
+  background: var(--shell-soft);
+}
+.polka-shell .task-table tr:hover td {
+  background: var(--shell-soft);
+}
+.polka-shell .task-table .table-checkbox {
+  width: 42px;
+  min-width: 42px;
+}
+.polka-shell .task-table input[type="checkbox"] {
+  accent-color: var(--shell-accent);
+  width: 15px;
+  height: 15px;
+}
+.polka-shell .table-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.polka-shell .table-title > button:first-child {
+  height: 28px;
+  width: 26px;
+  flex-shrink: 0;
+}
+.polka-shell .table-inline {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px;
+  text-align: left;
+  font: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+.polka-shell .table-inline:enabled:hover {
+  background: var(--shell-soft);
+}
+.polka-shell .table-inline:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.polka-shell .task-table select {
+  max-width: 100%;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--shell-text);
+  font-size: 12px;
+  padding: 4px;
+  min-height: 30px;
+  border-radius: 5px;
+}
+.polka-shell .task-table select:enabled:hover {
+  border-color: var(--shell-line);
+}
+.polka-shell .task-table select:disabled {
+  opacity: 1;
+}
+.polka-shell .task-table .table-status.todo {
+  background: #f0ebf9;
+  color: #735aa2;
+}
+.polka-shell .task-table .table-status.doing {
+  background: #eaf2ff;
+  color: #2963a8;
+}
+.polka-shell .task-table .table-status.done {
+  background: #e6f3ec;
+  color: #226746;
+}
+.task-table-section .task-property-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.task-table-section .task-property-picker {
+  position: relative;
+  font-size: 12px;
+}
+.task-table-section .task-picker-trigger,
+.task-table-section .task-date-input {
+  gap: 3px;
+  min-height: 34px;
+  background: transparent;
+  border-color: transparent;
+}
+.task-table-section .task-picker-trigger {
+  padding: 2px 3px;
+}
+.task-table-section .task-picker-trigger:enabled:hover,
+.task-table-section .task-date-input:hover,
+.task-table-section .task-date-input:focus-within {
+  border-color: var(--shell-control);
+  background: var(--shell-panel);
+}
+.task-table-section .task-date-input > button {
+  width: 27px;
+}
+.task-table-section .task-priority-sticker {
+  padding: 4px;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-table-section .table-bulk .task-property-picker {
+  width: min(185px, 100%);
+  border-radius: 7px;
+  background: var(--shell-panel);
+}
+.table-cell-editor {
+  flex: 1;
+  min-width: 0;
+}
+.table-cell-review {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--shell-muted);
+  overflow-wrap: anywhere;
+}
+.polka-shell .table-cell-review button {
+  white-space: normal;
+  height: auto;
+}
+.polka-shell .table-progress {
+  display: flex;
+  gap: 4px;
+}
+.polka-shell .table-progress button {
+  font-size: 11px;
+  padding: 3px 6px;
+  height: 28px;
+}
+.polka-shell .table-expanded td {
+  background: var(--shell-soft);
+  height: auto;
+}
+.polka-shell .table-expanded .task-tree {
+  padding: 8px 12px;
+  max-width: 680px;
+}
+.polka-shell .table-expanded .task-tree button {
+  font-size: 12px;
+}
+.polka-shell .table-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: var(--shell-soft);
+  border: 1px solid var(--shell-line);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.polka-shell .table-bulk select {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  color: var(--shell-text);
+  height: 32px;
+  border-radius: 6px;
+  padding: 4px;
+}
+.polka-shell .table-bulk input {
+  max-width: 180px;
+}
+.polka-shell .table-bulk button {
+  height: 32px;
+}
+.polka-shell .table-bulk-result {
+  font-size: 12px;
+  padding: 10px;
+}
+.polka-shell .table-bulk-result p {
+  margin: 4px;
+}
+.polka-shell .table-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+.polka-shell .table-pagination button {
+  height: 32px;
+  font-size: 12px;
+}
+.polka-shell .table-pagination small {
+  color: var(--shell-muted);
+  margin-left: auto;
+  font-size: 11px;
+}
+.polka-shell .table-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.polka-shell .table-setting label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+}
+.polka-shell .table-setting input[type="number"] {
+  width: 76px;
+}
+.polka-shell .compact-list .task-table td {
+  height: 42px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.polka-shell.dark .task-table .table-status {
+  background: var(--shell-soft);
+  color: var(--shell-text);
+}
+@container table-section (max-width: 480px) {
+  .polka-shell .table-actions button:last-child > span {
+    display: none;
+  }
+  .polka-shell .table-actions button:last-child {
+    width: 38px;
+    padding-inline: 0;
+  }
+  .polka-shell .table-actions {
+    gap: 4px;
+  }
+  .polka-shell .table-actions > span {
+    font-size: 11px;
+    width: 75px;
+  }
+  .polka-shell .table-actions button {
+    padding-inline: 6px;
+    min-height: 40px;
+  }
+  .polka-shell .task-table th {
+    height: 42px;
+  }
+  .polka-shell .task-table :is(td, th) {
+    padding-inline: 6px;
+  }
+  .polka-shell .task-table .table-checkbox {
+    text-align: center;
+  }
+  .polka-shell .table-title .board-jump {
+    width: 38px;
+    min-height: 40px;
+  }
+}
+@media (max-width: 700px) {
+  .polka-shell .table-title .table-inline {
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .polka-shell .table-actions {
+    flex-wrap: wrap;
+  }
+  .polka-shell .table-pagination {
+    flex-wrap: wrap;
+  }
+  .polka-shell .table-pagination small {
+    width: 100%;
+    margin: 0;
+  }
+  .polka-shell .task-table-scroll {
+    max-height: calc(100dvh - 280px);
+  }
+  .polka-shell .table-actions button {
+    min-height: 36px;
+  }
+}

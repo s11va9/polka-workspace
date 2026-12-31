@@ -1,0 +1,112 @@
+.polka-shell .project-archive-link {
+  align-self: stretch;
+  min-height: 36px;
+  margin: -4px 0 0;
+  gap: 9px;
+  padding-inline: 10px;
+  color: color-mix(in srgb, var(--nav-muted) 87%, var(--nav-bg));
+  font-weight: 400;
+  font-size: 12px;
+  justify-content: flex-start;
+}
+.polka-shell .project-archive-link:hover,
+.polka-shell .project-archive-link[aria-current="page"] {
+  color: var(--nav-ink);
+  background: var(--nav-hover);
+}
+.shell-collapsed .shell-sidebar .project-archive-link {
+  display: none;
+}
+/* Keep the drawer mounted for focus restoration without layering its labels over the board. */
+.polka-shell:has(.project-create-dialog) .shell-navigation-dialog {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.polka-shell .project-create-dialog {
+  width: min(464px, calc(100vw - 28px));
+  max-width: none;
+  padding: clamp(18px, 4vw, 26px);
+  gap: 22px;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+}
+.polka-shell .project-create-dialog [data-slot="dialog-header"] {
+  gap: 8px;
+  text-align: left;
+}
+.polka-shell .project-create-dialog [data-slot="dialog-title"] {
+  font-size: 19px;
+  font-weight: 600;
+}
+.polka-shell .project-create {
+  display: grid;
+  min-width: 0;
+  gap: 22px;
+  margin: 0;
+  color: var(--shell-text);
+}
+.polka-shell .panel .project-create {
+  max-width: 470px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+.project-create label {
+  display: grid;
+  gap: 8px;
+  font-weight: 500;
+}
+.polka-shell .project-create input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--shell-line);
+  border-radius: 8px;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+.project-create-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.polka-shell .project-create-actions [data-slot="button"] {
+  min-height: 40px;
+  padding-inline: 16px;
+}
+@media (max-width: 640px) {
+  .polka-shell .project-create input {
+    font-size: 16px;
+  }
+  .polka-shell .project-create-actions [data-slot="button"] {
+    min-height: 44px;
+    padding-inline: 11px;
+  }
+}
+.project-archive-list {
+  max-width: 55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--shell-line);
+}
+.project-archive-list > li {
+  border-bottom: 1px solid var(--shell-line);
+}
+.project-archive-list a {
+  display: block;
+  padding: 14px 12px;
+  overflow-wrap: anywhere;
+  color: var(--shell-text);
+  text-decoration: none;
+}
+.project-archive-list a:hover,
+.project-archive-list a:focus-visible {
+  background: var(--shell-soft);
+  text-decoration: underline;
+}

@@ -1,0 +1,86 @@
+.time-panel {
+  margin: 18px 0;
+  color: var(--ui-foreground);
+}
+.time-panel h3 {
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.time-panel h3 span,
+.time-muted {
+  font-size: 12px;
+  color: var(--ui-muted-foreground);
+}
+.time-running {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-muted);
+  border-radius: 9px;
+  padding: 10px;
+  margin: 8px 0;
+}
+.time-running p {
+  font-size: 13px;
+}
+.time-running > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.time-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--ui-border);
+  padding: 10px 0;
+}
+.time-entry strong {
+  font-size: 13px;
+}
+.time-entry p {
+  font-size: 12px;
+  color: var(--ui-muted-foreground);
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.time-entry[data-voided="true"] {
+  opacity: 0.65;
+}
+.time-form {
+  display: grid;
+  gap: 12px;
+}
+.time-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.time-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+}
+.time-form input {
+  min-width: 0;
+}
+.polka-shell .task-card-panel .task-milestone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 12px 0;
+}
+.polka-shell .task-card-panel .task-milestone input[type="checkbox"],
+.polka-shell .task-card-panel .time-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.polka-shell .task-card-panel .time-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

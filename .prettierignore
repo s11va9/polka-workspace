@@ -1,0 +1,26 @@
+node_modules/
+.local/
+.pnpm-store/
+.worktrees/
+.runtime/
+**/dist-keycloak/
+**/dist/
+coverage/
+playwright-report/
+test-results/
+.env*
+pnpm-lock.yaml
+packages/api-client/src/openapi.gen.ts
+packages/contracts/openapi.json
+# Generated planning and documentation stay reproducible through their generators.
+/docs/
+/planning/
+/tools/plan/
+AGENTS.md
+README.md
+README.ru.md
+README.zh-CN.md
+ROADMAP.md
+PROGRESS.md
+# SQL migrations are immutable after application; Prettier has no built-in SQL parser.
+packages/db/migrations/

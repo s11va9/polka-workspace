@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "noEmitOnError": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": ".",
+    "outDir": ".runtime"
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "apps/api/src/bootstrap.ts",
+    "apps/worker/src/main.ts",
+    "apps/collab/src/main.ts",
+    "apps/web/server.ts",
+    "scripts/db/migrate.ts",
+    "scripts/admin/bootstrap-superuser.ts"
+  ],
+  "exclude": ["packages/ui", "packages/api-client", "packages/editor", "packages/view-engine"]
+}

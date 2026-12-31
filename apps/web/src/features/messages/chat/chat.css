@@ -1,0 +1,209 @@
+.polka-shell .task-card-context {
+  display: grid;
+  gap: 20px;
+}
+.polka-shell .task-card-context[hidden] {
+  display: none;
+}
+.polka-shell .task-card-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--shell-line);
+}
+.polka-shell .task-card-tabs button {
+  border-radius: 6px 6px 0 0;
+  height: 34px;
+  font-size: 12px;
+}
+.polka-shell .task-card-tabs button[aria-pressed="true"] {
+  background: var(--shell-soft);
+  border-bottom: 2px solid var(--shell-accent);
+}
+.polka-shell .task-chat {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.polka-shell .chat-heading {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.polka-shell .chat-heading h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+.polka-shell .chat-heading > span {
+  font-size: 11px;
+  color: var(--shell-muted);
+  margin-left: auto;
+}
+.polka-shell .chat-heading button {
+  height: 28px;
+  font-size: 11px;
+}
+.polka-shell .chat-message-list {
+  display: grid;
+  gap: 14px;
+}
+.polka-shell .chat-message {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--shell-line);
+  min-width: 0;
+}
+.polka-shell .chat-message > header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.polka-shell .chat-message time,
+.polka-shell .chat-message small {
+  color: var(--shell-muted);
+  font-size: 10px;
+}
+.polka-shell .chat-message > header .person-link {
+  gap: 7px;
+}
+.polka-shell .chat-mentions .person-link:not(:hover, :focus-visible) {
+  color: inherit;
+}
+.polka-shell .chat-avatar {
+  flex-shrink: 0;
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--shell-soft);
+  color: var(--shell-blue);
+  font-size: 10px;
+}
+.polka-shell .chat-message > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 13px;
+  margin: 9px 0;
+}
+.polka-shell .chat-deleted {
+  color: var(--shell-muted);
+  font-style: italic;
+}
+.polka-shell .chat-message-actions,
+.polka-shell .chat-reactions,
+.polka-shell .chat-mentions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.polka-shell .chat-message-actions button,
+.polka-shell .chat-reactions button,
+.polka-shell .chat-mentions button {
+  height: 25px;
+  font-size: 10px;
+  padding: 3px 7px;
+}
+.polka-shell .chat-reactions summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+.polka-shell .chat-reactions details > div {
+  display: flex;
+  gap: 2px;
+}
+.polka-shell .chat-mentions {
+  font-size: 11px;
+  color: var(--shell-blue);
+}
+.polka-shell .chat-composer {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--shell-line);
+  border-radius: 10px;
+  background: var(--shell-panel);
+  padding: 10px;
+}
+.polka-shell .chat-composer textarea {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  resize: vertical;
+  font-size: 13px;
+  min-height: 76px;
+  max-height: 260px;
+}
+.polka-shell .chat-composer-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.polka-shell .chat-composer-actions label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex: 1;
+}
+.polka-shell .chat-composer-actions select {
+  width: 110px;
+  font-size: 11px;
+  height: 30px;
+  background: var(--shell-soft);
+  border: 0;
+}
+.polka-shell .chat-composer-actions small {
+  font-size: 9px;
+  color: var(--shell-muted);
+}
+.polka-shell .chat-composer-actions > button {
+  height: 30px;
+  font-size: 11px;
+}
+.polka-shell .chat-reply-context {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--shell-muted);
+}
+.polka-shell .chat-reply-context button {
+  height: 25px;
+  margin-left: auto;
+  font-size: 10px;
+}
+.polka-shell .chat-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 36px 8px;
+  color: var(--shell-muted);
+  text-align: center;
+  font-size: 12px;
+}
+.polka-shell .chat-empty p {
+  margin: 0;
+}
+.polka-shell .chat-error {
+  color: #cb5c67;
+  font-size: 12px;
+}
+.polka-shell .chat-readonly,
+.polka-shell .chat-pending {
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+
+.polka-shell .chat-task-title {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

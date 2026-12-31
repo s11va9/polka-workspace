@@ -1,0 +1,21 @@
+{
+  "name": "@polka/editor",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "react": "catalog:",
+    "@tiptap/react": "catalog:",
+    "@tiptap/core": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/starter-kit": "catalog:",
+    "@tiptap/extension-collaboration": "catalog:",
+    "yjs": "catalog:",
+    "@hocuspocus/provider": "catalog:",
+    "@polka/document-model": "workspace:*",
+    "@polka/ui": "workspace:*",
+    "@tiptap/extension-drag-handle": "catalog:",
+    "@tiptap/extension-unique-id": "catalog:"
+  }
+}

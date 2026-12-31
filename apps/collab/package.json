@@ -1,0 +1,22 @@
+{
+  "name": "@polka/collab",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polka/db": "workspace:*",
+    "@polka/contracts": "workspace:*",
+    "@hocuspocus/server": "catalog:",
+    "yjs": "catalog:",
+    "y-protocols": "catalog:",
+    "@polka/identity-port": "workspace:*",
+    "@polka/kernel": "workspace:*",
+    "@polka/document-model": "workspace:*",
+    "@polka/file-storage": "workspace:*",
+    "@polka/document-comments": "workspace:*",
+    "@polka/document-storage": "workspace:*"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts"
+  }
+}

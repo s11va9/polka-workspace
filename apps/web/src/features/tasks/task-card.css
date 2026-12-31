@@ -1,0 +1,744 @@
+.polka-shell .s02-task-dialog {
+  top: 0 !important;
+  left: auto !important;
+  right: 0 !important;
+  transform: none !important;
+  --tw-translate-x: 0px !important;
+  --tw-translate-y: 0px !important;
+  translate: var(--task-panel-translation, 0px) var(--task-panel-translation, 0px) !important;
+  width: 100vw !important;
+  max-width: 420px !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  transition-property: opacity !important;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  overflow-y: auto;
+  align-content: start;
+  padding: 18px 22px;
+  gap: 18px;
+}
+.task-card-panel {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.task-card-meta,
+.task-card-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.task-card-meta {
+  color: var(--shell-muted);
+  font-size: 12px;
+  padding: 0 36px 12px 0;
+  border-bottom: 1px solid var(--shell-line);
+}
+.task-card-panel h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.task-card-panel label {
+  display: grid;
+  gap: 7px;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.polka-shell .task-card-title :is(input, textarea) {
+  height: 44px;
+  padding: 6px 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 21px;
+  font-weight: 650;
+  color: var(--shell-text);
+}
+.task-card-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 14px;
+}
+.polka-shell .task-card-panel select {
+  border: 1px solid var(--shell-line);
+  border-radius: 8px;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  width: 100%;
+  height: 36px;
+  padding: 5px 9px;
+}
+.task-card-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.task-card-people label,
+.task-card-panel .task-inactive {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--shell-line);
+  border-radius: 9px;
+  color: var(--shell-text);
+}
+.task-card-people input,
+.task-inactive input {
+  accent-color: var(--shell-accent);
+}
+.task-card-panel .task-inactive {
+  margin-top: 8px;
+  color: var(--shell-muted);
+}
+.task-rich-editor {
+  border: 1px solid var(--shell-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--shell-panel);
+}
+.task-rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--shell-soft);
+  border-bottom: 1px solid var(--shell-line);
+}
+.task-rich-toolbar button {
+  padding: 3px 7px;
+  min-height: 28px;
+  border: 0;
+  box-shadow: none;
+  font-size: 12px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--shell-text);
+}
+.task-rich-toolbar button:hover {
+  background: var(--shell-panel);
+}
+.task-rich-toolbar input {
+  min-width: 80px;
+  width: 130px;
+  max-width: 100%;
+  font-size: 12px;
+  border: 1px solid var(--shell-line);
+  padding: 6px;
+  border-radius: 6px;
+}
+.task-rich-content {
+  min-height: 96px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--shell-text);
+}
+.task-rich-content:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--shell-accent);
+}
+.task-rich-content p {
+  margin: 0 0 8px;
+}
+.task-rich-content ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.task-rich-content ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.task-rich-content a {
+  color: var(--shell-accent-ink);
+  text-decoration: underline;
+}
+.task-rich-content blockquote {
+  border-left: 3px solid var(--shell-line);
+  padding-left: 12px;
+}
+.task-rich-content pre {
+  overflow-x: auto;
+  background: var(--shell-panel);
+  padding: 10px;
+  border-radius: 6px;
+}
+.task-card-followers {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.task-card-followers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 38px;
+  gap: 10px;
+}
+.task-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  position: sticky;
+  bottom: -18px;
+  background: var(--shell-panel);
+  border-top: 1px solid var(--shell-line);
+  padding: 12px 0;
+}
+.task-card-footer > span {
+  margin-right: auto;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.task-card-error,
+.task-card-conflict {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  padding: 12px;
+  border-radius: 9px;
+}
+.task-card-error {
+  color: var(--shell-danger);
+}
+.task-card-conflict {
+  border-color: #b87c39;
+}
+.task-card-notice {
+  overflow-wrap: anywhere;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .polka-shell .s02-task-dialog {
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+  .task-card-panel {
+    gap: 18px;
+  }
+  .task-card-footer {
+    bottom: -20px;
+  }
+  .task-rich-toolbar button {
+    min-height: 40px;
+  }
+  .task-card-people label {
+    min-height: 42px;
+  }
+}
+
+.task-card-fields label,
+.task-card-panel input {
+  min-width: 0;
+}
+
+.polka-shell .task-card-title :is(input, textarea):hover {
+  border-color: var(--shell-line);
+}
+.polka-shell .task-card-title :is(input, textarea):focus {
+  padding-inline: 9px;
+  border-color: var(--shell-blue);
+  background: var(--shell-panel);
+}
+.task-card-panel > .task-card-title > span {
+  font-size: 11px;
+}
+.task-card-panel > section {
+  min-width: 0;
+}
+.task-card-panel .task-card-fields {
+  padding: 14px 0;
+  border-block: 1px solid var(--shell-line);
+}
+.polka-shell .task-card-meta [data-slot="button"] {
+  font-size: 11px;
+  min-height: 28px;
+  padding: 5px 7px;
+}
+.polka-shell .task-card-title textarea {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 56px;
+  field-sizing: content;
+  resize: none;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--shell-text);
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+.polka-shell .shell-task-overlay {
+  background: transparent;
+  backdrop-filter: none !important;
+}
+.polka-shell .s02-task-dialog {
+  border-left: 1px solid var(--shell-line);
+  box-shadow: -12px 0 35px #1826390d;
+}
+@media (max-width: 600px) {
+  .polka-shell .shell-task-overlay {
+    background: #17243a20;
+  }
+}
+
+/* Keep the task itself prominent; reveal formatting when the editor is in use. */
+.task-card-meta {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+}
+.task-card-meta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-card-meta .notification-error {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  color: var(--shell-danger);
+}
+.polka-shell .task-card-title textarea {
+  height: auto;
+  min-height: 56px;
+  field-sizing: content;
+  line-height: 1.35;
+  resize: vertical;
+}
+.task-card-panel {
+  gap: 16px;
+}
+.task-card-context {
+  gap: 16px;
+}
+.task-rich-editor {
+  position: relative;
+}
+.task-rich-editor[data-empty="true"] .task-rich-content {
+  min-height: 68px;
+}
+.task-rich-editor[data-empty="true"][data-editable="true"] .task-rich-content::before {
+  content: attr(aria-placeholder);
+  position: absolute;
+  color: var(--shell-muted);
+  pointer-events: none;
+}
+.task-rich-toolbar {
+  display: none;
+}
+.task-rich-editor:focus-within .task-rich-toolbar {
+  display: flex;
+}
+.task-rich-toolbar button:focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
+}
+.task-card-fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.task-card-fields > label {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.task-card-fields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .task-card-fields > label {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .task-card-fields :is(input, select) {
+    min-height: 40px;
+  }
+}
+
+/* The primary task stays above optional time, history and workflow settings. */
+.polka-shell .s02-task-dialog {
+  max-width: 480px !important;
+  padding: 18px 24px;
+}
+.task-card-disclosure {
+  border-top: 1px solid var(--shell-line);
+  padding-top: 12px;
+}
+.task-card-disclosure > summary {
+  cursor: pointer;
+  color: var(--shell-muted);
+  font-size: 13px;
+  font-weight: 550;
+  padding: 5px 0;
+}
+.task-card-disclosure > summary:focus-visible {
+  outline: 2px solid var(--shell-blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.task-card-disclosure-content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding-top: 12px;
+}
+.polka-shell .task-card-title textarea {
+  resize: none;
+  font-weight: 650;
+}
+.task-card-meta {
+  position: sticky;
+  top: -18px;
+  z-index: 3;
+  padding-block: 8px 12px;
+  background: var(--shell-panel);
+}
+.task-card-panel .task-card-fields > label {
+  min-height: 36px;
+}
+.polka-shell .task-card-panel .task-card-fields :is(input, select) {
+  height: 36px;
+  min-height: 36px;
+}
+.task-card-panel .task-card-fields {
+  padding-block: 12px;
+  gap: 6px;
+}
+.task-card-context {
+  display: grid;
+  gap: 18px;
+}
+.task-card-context[hidden] {
+  display: none;
+}
+.task-card-footer {
+  gap: 6px;
+  bottom: -18px;
+}
+.task-card-footer > span {
+  flex: 1 1 100%;
+}
+@media (max-width: 600px) {
+  .polka-shell .s02-task-dialog {
+    max-width: 100vw !important;
+    padding: 18px 16px;
+  }
+  .polka-shell .task-card-panel .task-card-fields :is(input, select) {
+    min-height: 40px;
+    height: 40px;
+  }
+}
+
+.task-rich-toolbar {
+  gap: 2px;
+  padding: 5px 6px;
+}
+.polka-shell .task-rich-toolbar [data-slot="button"] {
+  min-height: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 4px 6px;
+  color: var(--shell-muted);
+  font-size: 13px;
+}
+.polka-shell .task-rich-toolbar [aria-pressed="true"] {
+  color: var(--shell-accent-ink);
+  background: color-mix(in srgb, var(--shell-panel), #a98a69 15%);
+}
+.task-rich-toolbar-separator {
+  height: 16px;
+  width: 1px;
+  background: var(--shell-line);
+  margin-inline: 5px;
+}
+.task-rich-link-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.task-rich-link-form label {
+  display: grid;
+  gap: 8px;
+}
+.task-rich-link-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .polka-shell .task-rich-toolbar [data-slot="button"] {
+    min-height: 40px;
+    min-width: 35px;
+    height: 40px;
+  }
+}
+
+/* Scroll the content, leaving the dialog close control outside its scrollport. */
+.polka-shell .s02-task-dialog {
+  overflow: hidden;
+}
+.s02-task-dialog > .task-card-panel {
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.polka-shell .s02-task-dialog > [data-slot="dialog-close"] {
+  z-index: 5;
+}
+.task-card-meta {
+  top: 0;
+  padding-right: 38px;
+}
+.task-card-people {
+  max-height: 152px;
+  overflow-y: auto;
+}
+.task-card-followers {
+  max-height: 152px;
+  overflow-y: auto;
+}
+
+/* Editing controls remain accessible while the checklist text is quiet at rest. */
+.task-card-panel .checklist-item-line > button,
+.task-card-panel .checklist-item-actions,
+.task-card-panel .task-tree .unlink-subtask {
+  opacity: 0;
+}
+.task-card-panel .task-checklist li:is(:hover, :focus-within) .checklist-item-line > button,
+.task-card-panel .task-checklist li:is(:hover, :focus-within) .checklist-item-actions,
+.task-card-panel .task-tree li:is(:hover, :focus-within) .unlink-subtask {
+  opacity: 1;
+}
+@media (hover: none) {
+  .task-card-panel .checklist-item-line > button,
+  .task-card-panel .checklist-item-actions,
+  .task-card-panel .task-tree .unlink-subtask {
+    opacity: 1;
+  }
+}
+
+/* Header and save actions stay visible; only task content scrolls. */
+.s02-task-dialog > .task-card-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 36px);
+  min-height: 0;
+  max-height: calc(100dvh - 36px);
+  overflow: hidden;
+  padding-right: 0;
+  gap: 12px;
+}
+.task-card-panel > :is(.task-card-meta, .task-card-tabs, .task-card-footer, .chat-task-title) {
+  flex: none;
+}
+.task-card-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+.task-card-panel > .task-card-footer {
+  position: static;
+  margin: 0;
+  padding: 10px 0 0;
+  gap: 8px;
+}
+.task-card-panel > .task-card-footer > span {
+  flex: 1 1 auto;
+}
+.polka-shell .task-card-context {
+  gap: 16px;
+}
+.polka-shell .task-card-panel h3 {
+  font-weight: 600;
+}
+.task-card-panel .task-checklist li {
+  padding-block: 8px;
+}
+.task-card-panel .checklist-item-line {
+  align-items: center;
+  min-height: 32px;
+}
+.task-card-panel .checklist-item-line label {
+  min-width: 0;
+  line-height: 1.5;
+  padding-block: 4px;
+}
+.polka-shell .task-card-panel .checklist-item-menu {
+  flex: none;
+  height: 32px;
+  min-height: 32px;
+  width: 32px;
+  padding: 4px;
+  opacity: 0;
+  color: var(--shell-muted);
+}
+.polka-shell .task-card-panel .task-checklist li:is(:hover, :focus-within) .checklist-item-menu {
+  opacity: 1;
+}
+@media (hover: none) {
+  .polka-shell .task-card-panel .checklist-item-menu {
+    opacity: 1;
+  }
+}
+@media (max-width: 600px) {
+  .polka-shell .task-card-panel .checklist-item-menu {
+    height: 44px;
+    min-height: 44px;
+    width: 44px;
+  }
+  .task-card-panel > .task-card-footer > span {
+    flex-basis: 100%;
+  }
+}
+
+.task-card-scroll > .task-card-context {
+  align-content: start;
+}
+
+.polka-shell .task-card-title textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--shell-blue), transparent 35%);
+  outline-offset: 1px;
+}
+
+.task-observers-help {
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 10px;
+}
+.task-settings-content {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+.task-setting-group {
+  border: 1px solid var(--shell-line);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.task-setting-group > h3 {
+  margin: 0 0 10px;
+}
+.task-setting-group .task-history,
+.task-setting-group .task-lifecycle {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.task-settings-actions {
+  background: color-mix(in srgb, var(--shell-panel), #ba5548 4%);
+}
+.task-setting-group .task-milestone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.task-setting-group .task-history-change {
+  padding-left: 10px;
+  border-left: 2px solid var(--shell-line);
+}
+.task-setting-group .task-history li {
+  padding-block: 12px;
+}
+
+.task-server-values:empty {
+  display: none;
+}
+.task-card-navigation {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+.task-card-navigation .task-card-tabs {
+  flex: 1 1 auto;
+}
+.task-work-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--shell-text);
+  font-size: 12px;
+}
+.polka-shell .task-work-timer button {
+  min-height: 32px;
+  max-width: 100%;
+}
+.task-work-running {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.task-work-more {
+  position: relative;
+}
+.task-work-more summary {
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.polka-shell .task-work-more button {
+  position: absolute;
+  right: 0;
+  z-index: 4;
+  max-width: none;
+  background: var(--shell-raised);
+  border: 1px solid var(--shell-line);
+}
+.task-card-column {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+}
+.task-card-column > span {
+  color: var(--shell-muted);
+}
+.polka-shell .task-card-column button {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  justify-content: space-between;
+}
+.task-card-column button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@polka/identity-port",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./journal": "./src/journal.ts"
+  },
+  "dependencies": {
+    "@polka/contracts": "workspace:*",
+    "@polka/db": "workspace:*",
+    "@polka/kernel": "workspace:*",
+    "jose": "catalog:"
+  }
+}

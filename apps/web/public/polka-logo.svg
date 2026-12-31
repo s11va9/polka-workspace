@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="linen" x1="8" y1="9" x2="17" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#d5bfa1"/><stop offset="1" stop-color="#a58461"/></linearGradient>
+    <linearGradient id="paper" x1="19" y1="5" x2="27" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#ede1cb"/><stop offset="1" stop-color="#c4ae8b"/></linearGradient>
+    <linearGradient id="walnut" x1="30" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#a48464"/><stop offset="1" stop-color="#745942"/></linearGradient>
+  </defs>
+  <path d="M4 42h40" stroke="#a38c70" stroke-width="2" stroke-linecap="round"/>
+  <path d="M6 16h7v25H6z" fill="url(#linen)"/><path d="M7.5 18v21" stroke="#f2e5d1" stroke-opacity=".6"/>
+  <path d="M16 8h8v33h-8z" fill="url(#paper)"/><path d="M18 10v29" stroke="#fff9ed" stroke-opacity=".8"/>
+  <path d="M25 5h6v36h-6z" fill="url(#walnut)"/><path d="M26.5 7v32" stroke="#dac4a4" stroke-opacity=".6"/>
+  <path d="m32 10 6-1 5 31-6 1z" fill="url(#linen)"/><path d="m34 12 4.5 26" stroke="#f4e7d0" stroke-opacity=".6"/>
+  <path d="M6 33h7M16 34h8M25 34h6" stroke="#fff6e7" stroke-opacity=".35"/>
+</svg>

@@ -1,0 +1,78 @@
+# Disposable check environment, used only through scripts/test/check.sh.
+# Own project name, volumes and images; no published ports, so the development
+# stack (polka-dev) keeps its data, ports and running containers.
+networks:
+  default:
+    # Created and removed by check.sh with an explicit free subnet.
+    name: ${POLKA_CHECK_NETWORK:?run scripts/test/check.sh}
+    external: true
+services:
+  keycloak:
+    ports: !reset []
+    volumes: !override
+      - ${POLKA_CHECK_REALM_DIR:?run scripts/test/check.sh}:/opt/keycloak/data/import:ro
+      - keycloak_data:/opt/keycloak/data
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /realms/polka-dev HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  minio:
+    ports: !reset []
+  migrate:
+    image: polka/app:check
+  seed:
+    image: polka/app:check
+  # Local mail trap: tests read invitations and sign-in codes through its API (MAIL_API_URL).
+  mail:
+    image: axllent/mailpit@sha256:b68349e3a014b90c5610bfb26b2ae36f3892d7b8cf25ee140c6c71c98d2fcf48 # v1.31.4, MIT
+    security_opt: [no-new-privileges:true]
+  api:
+    image: polka/app:check
+    ports: !reset []
+    environment:
+      # Sessions of the throwaway test client (password grant) end through back-channel logout too.
+      OIDC_LOGOUT_CLIENTS: polka-web,polka-check
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      SMTP_FROM: ПОЛКА <polka@polka.test>
+  worker:
+    image: polka/app:check
+    environment:
+      DOCUMENT_COMPACTION_ENABLED: "0"
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      SMTP_FROM: ПОЛКА <polka@polka.test>
+  collab:
+    image: polka/app:check
+    ports: !reset []
+  web:
+    image: polka/app:check
+    ports: !reset []
+  check:
+    image: polka/app:check
+    environment:
+      MAIL_API_URL: http://mail:8025
+      POLKA_TOTP_SECRET: ${POLKA_TOTP_SECRET:?run scripts/test/check.sh}
+      KC_ADMIN_URL: http://keycloak:8080
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?run scripts/test/check.sh}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?run scripts/test/check.sh}
+  e2e:
+    image: polka/browser:check
+    environment:
+      POLKA_TOTP_SECRET: ${POLKA_TOTP_SECRET:?run scripts/test/check.sh}
+      KC_ADMIN_URL: http://keycloak:8080
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?run scripts/test/check.sh}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?run scripts/test/check.sh}
+    build:
+      context: ../..
+      dockerfile_inline: |
+        FROM polka/app:check
+        USER root
+        ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
+        RUN pnpm exec playwright install --with-deps chromium
+        USER node

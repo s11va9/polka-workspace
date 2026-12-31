@@ -1,0 +1,16 @@
+CREATE TABLE organizations (id uuid PRIMARY KEY, name text NOT NULL);
+CREATE TABLE users (id uuid PRIMARY KEY, organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL, enabled boolean NOT NULL DEFAULT true);
+CREATE TABLE projects (id uuid PRIMARY KEY, organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL, UNIQUE (id,organization_id));
+CREATE TABLE project_members (project_id uuid NOT NULL REFERENCES projects(id),user_id uuid NOT NULL REFERENCES users(id),role text NOT NULL CHECK(role IN ('manager','member','viewer')),PRIMARY KEY(project_id,user_id));
+CREATE TABLE tasks (id uuid PRIMARY KEY,organization_id uuid NOT NULL,project_id uuid NOT NULL,title text NOT NULL CHECK(length(trim(title)) BETWEEN 1 AND 200),status text NOT NULL DEFAULT 'todo' CHECK(status IN ('todo','doing','done')),version integer NOT NULL DEFAULT 1 CHECK(version>0),updated_at timestamptz NOT NULL DEFAULT now(),FOREIGN KEY(project_id,organization_id) REFERENCES projects(id,organization_id));
+CREATE INDEX tasks_project_updated ON tasks(project_id,updated_at DESC,id);
+CREATE TABLE audit_events (id uuid PRIMARY KEY,organization_id uuid NOT NULL,scope_id uuid NOT NULL,actor_id uuid NOT NULL REFERENCES users(id),action text NOT NULL,aggregate_id uuid NOT NULL,before_data jsonb,after_data jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX audit_scope_created ON audit_events(scope_id,created_at DESC);
+CREATE TABLE outbox_events (id uuid PRIMARY KEY,scope_id uuid NOT NULL,event jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),dispatched_at timestamptz);
+CREATE INDEX outbox_pending ON outbox_events(created_at) WHERE dispatched_at IS NULL;
+CREATE TABLE idempotency_records (actor_id uuid NOT NULL REFERENCES users(id),command_type text NOT NULL,command_id uuid NOT NULL,fingerprint text NOT NULL,result jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(actor_id,command_type,command_id));
+CREATE TABLE event_effects (consumer text NOT NULL,event_id uuid NOT NULL REFERENCES outbox_events(id),processed_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(consumer,event_id));
+CREATE TABLE pages (id uuid PRIMARY KEY,organization_id uuid NOT NULL,project_id uuid NOT NULL,title text NOT NULL,FOREIGN KEY(project_id,organization_id) REFERENCES projects(id,organization_id));
+CREATE TABLE document_updates (seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,document_id uuid NOT NULL REFERENCES pages(id),checksum text NOT NULL,data bytea NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(document_id,checksum));
+CREATE INDEX document_updates_doc_seq ON document_updates(document_id,seq);
+CREATE TABLE uploads (id uuid PRIMARY KEY,project_id uuid NOT NULL REFERENCES projects(id),actor_id uuid NOT NULL REFERENCES users(id),object_key text NOT NULL UNIQUE,upload_id text NOT NULL,filename text NOT NULL,content_type text NOT NULL,size bigint NOT NULL CHECK(size>0 AND size<=20971520),state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','pending_scan','aborted')),created_at timestamptz NOT NULL DEFAULT now());

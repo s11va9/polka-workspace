@@ -1,0 +1,228 @@
+.polka-shell .favorite-control {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+.polka-shell .favorite-control button {
+  color: var(--shell-muted);
+  height: 30px;
+  width: 30px;
+}
+.polka-shell .favorite-control button[aria-pressed="true"] {
+  color: var(--shell-accent-ink);
+}
+.polka-shell .favorite-error {
+  font-size: 11px;
+  max-width: 220px;
+  color: var(--shell-danger);
+}
+.polka-shell .my-work-filters,
+.polka-shell .personal-tabs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.polka-shell .my-work-filters > span,
+.polka-shell .personal-tabs > span {
+  margin-left: auto;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.polka-shell .my-work-filters select {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+  padding: 7px 12px;
+  color: var(--shell-text);
+}
+.polka-shell .my-work-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.polka-shell .my-work-list {
+  display: grid;
+  gap: 8px;
+}
+.polka-shell .my-work-empty [data-slot="button"] {
+  display: flex;
+  margin: 16px auto 0;
+  width: fit-content;
+}
+.polka-shell .my-work-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 76px 86px auto 32px;
+  grid-template-areas: "status title priority due actions star";
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 9px;
+}
+.my-work-actions {
+  grid-area: actions;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+  border-inline-start: 1px solid var(--shell-line);
+  padding-inline-start: 10px;
+  color: var(--shell-muted);
+}
+.polka-shell .my-work-actions button,
+.polka-shell .table-title .board-jump {
+  flex: none;
+  color: var(--shell-muted);
+}
+.polka-shell :is(.my-work-actions button, .table-title .board-jump):is(:hover, :focus-visible) {
+  color: var(--shell-accent-ink);
+  background: var(--shell-soft);
+}
+.polka-shell .my-work-row > div {
+  grid-area: title;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.polka-shell .my-work-title {
+  border: 0;
+  background: none;
+  color: var(--shell-text);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  padding: 0;
+}
+.polka-shell .my-work-placement {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.polka-shell .my-work-column {
+  border-inline-start: 1px solid var(--shell-line);
+  padding-inline-start: 8px;
+  color: var(--shell-text);
+  font-size: 11px;
+}
+.polka-shell .my-work-placement > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.polka-shell .my-work-project {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  color: var(--shell-muted);
+  font-size: 11px;
+  text-align: left;
+  padding: 0;
+}
+.polka-shell .my-work-dot {
+  grid-area: status;
+  display: flex;
+  color: var(--shell-muted);
+}
+.polka-shell .my-work-dot.doing {
+  color: var(--shell-blue);
+}
+.polka-shell .my-work-dot.done {
+  color: var(--shell-positive);
+}
+.polka-shell .my-work-row > .task-priority {
+  grid-area: priority;
+  justify-self: start;
+}
+.polka-shell .my-work-row > .favorite-control {
+  grid-area: star;
+  justify-self: end;
+}
+.polka-shell .my-work-date {
+  grid-area: due;
+  white-space: nowrap;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--shell-muted);
+}
+.polka-shell .my-work-date[data-overdue="true"] {
+  color: var(--shell-danger);
+}
+.polka-shell .personal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.polka-shell .personal-card {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--shell-line);
+  border-radius: 10px;
+  background: var(--shell-panel);
+}
+.polka-shell .personal-card > button {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--shell-text);
+}
+.polka-shell .personal-card svg {
+  color: var(--shell-blue);
+}
+.polka-shell .personal-card small {
+  color: var(--shell-muted);
+}
+.polka-shell .personal-card b {
+  font-size: 14px;
+}
+.polka-shell .personal-grid > .shell-state {
+  grid-column: 1/-1;
+}
+@media (max-width: 700px) {
+  .polka-shell .my-work-row {
+    grid-template-columns: 18px auto minmax(0, 1fr) auto 34px;
+    grid-template-areas:
+      "status title title title star"
+      ". priority due actions actions";
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 10px 12px;
+  }
+  .polka-shell .my-work-row > :is(.task-priority, .my-work-date) {
+    margin-top: 6px;
+  }
+  .polka-shell .my-work-row > .favorite-control {
+    align-self: start;
+  }
+  .polka-shell .my-work-actions {
+    padding: 0;
+    border: 0;
+    margin-top: 6px;
+  }
+  .polka-shell .my-work-actions button {
+    width: 40px;
+    height: 40px;
+  }
+  .polka-shell .my-work-row .favorite-control button {
+    width: 34px;
+    height: 36px;
+  }
+  .polka-shell .personal-grid {
+    grid-template-columns: 1fr;
+  }
+}

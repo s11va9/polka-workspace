@@ -1,0 +1,153 @@
+# Single-server installation reachable by IP address over HTTPS through one origin:
+#   ${POLKA_ORIGIN}/  →  web, /api → api, /collab → collab, /realms → Keycloak sign-in.
+# Start with: sh infra/server/up.sh <IPv4> [port]   (never alone; it extends infra/compose/compose.yml)
+# Differences from the dev/LAN stand: no demo seed and no demo accounts, the proxy publishes exactly one
+# HTTPS port, the Keycloak administration console is served only on the server's loopback.
+x-runtime: &runtime
+  image: polka/app:server
+  build:
+    target: runtime
+services:
+  postgres:
+    environment:
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?run infra/server/up.sh}
+      COLLAB_DB_PASSWORD: ${COLLAB_DB_PASSWORD:?run infra/server/up.sh}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?run infra/server/up.sh}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?run infra/server/up.sh}
+  proxy:
+    image: caddy:2-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      POLKA_SERVER_HOST: ${POLKA_SERVER_HOST:?set by infra/server/up.sh}
+      POLKA_SERVER_PORT: ${POLKA_SERVER_PORT:?set by infra/server/up.sh}
+    # The only port this installation opens to the network.
+    ports: ["${POLKA_SERVER_HOST}:${POLKA_SERVER_PORT}:${POLKA_SERVER_PORT}"]
+    volumes:
+      - ${POLKA_SERVER_DIR:?set by infra/server/up.sh}/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy_data:/data
+    depends_on: [web, api, collab, keycloak]
+  keycloak:
+    # Fixed public hostname: browser tokens carry ${POLKA_ORIGIN} as issuer. The administration
+    # console lives on the loopback address instead (reach it through an SSH tunnel).
+    command:
+      [
+        start,
+        --http-enabled=true,
+        --import-realm,
+        "--hostname=${POLKA_ORIGIN:?set by infra/server/up.sh}",
+        "--hostname-admin=http://127.0.0.1:${POLKA_KEYCLOAK_PORT:-8180}",
+        --proxy-headers=xforwarded,
+        --hostname-backchannel-dynamic=true,
+      ]
+    # Loopback only: the administration console and infra/lan/sync_realm.py.
+    ports: !override ["127.0.0.1:${POLKA_KEYCLOAK_PORT:-8180}:8080"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/polka_identity
+      KC_DB_USERNAME: polka_identity
+      KC_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?run infra/server/up.sh}
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /realms/polka-dev HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    volumes: !override
+      - ../../.local/server/import:/opt/keycloak/data/import:ro
+      - keycloak_data:/opt/keycloak/data
+  storage-setup:
+    image: polka/storage-provision:server
+    build: { context: ../.., dockerfile: infra/docker/minio.Dockerfile, target: provision }
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m,mode=0700,uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: { minio: { condition: service_healthy } }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      API_S3_USER: ${API_S3_USER:?run infra/server/up.sh}
+      API_S3_PASSWORD: ${API_S3_PASSWORD:?run infra/server/up.sh}
+      WORKER_S3_USER: ${WORKER_S3_USER:?run infra/server/up.sh}
+      WORKER_S3_PASSWORD: ${WORKER_S3_PASSWORD:?run infra/server/up.sh}
+  minio:
+    ports: !reset []
+    environment:
+      MINIO_API_CORS_ALLOW_ORIGIN: ${POLKA_ORIGIN}
+  migrate:
+    <<: *runtime
+    command: [node, scripts/db/migrate.js]
+    environment:
+      APP_ENV: production
+  # The demo seed (Алиса, Борис, «Запуск ПОЛКИ») never runs here; the organization and its first
+  # superuser come from scripts/admin/bootstrap-superuser.ts.
+  seed:
+    <<: *runtime
+    command: [node, -e, "console.log('Demo seed skipped on a server installation')"]
+    environment: !override
+      APP_ENV: production
+  api:
+    <<: *runtime
+    command: [node, apps/api/src/bootstrap.js]
+    depends_on: { storage-setup: { condition: service_completed_successfully } }
+    ports: !reset []
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql://polka_api:${API_DB_PASSWORD}@postgres:5432/polka
+      S3_ACCESS_KEY: ${API_S3_USER}
+      S3_SECRET_KEY: ${API_S3_PASSWORD}
+      DOCUMENT_COMPACTION_ENABLED: "1"
+      S3_PUBLIC_ENDPOINT: ${POLKA_ORIGIN}
+      OIDC_ISSUER: ${POLKA_ORIGIN}/realms/polka-dev
+      WEB_ORIGIN: ${POLKA_ORIGIN}
+  collab:
+    <<: *runtime
+    command: [node, apps/collab/src/main.js]
+    ports: !reset []
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql://polka_collab:${COLLAB_DB_PASSWORD}@postgres:5432/polka
+      DOCUMENT_COMPACTION_ENABLED: "1"
+      OIDC_ISSUER: ${POLKA_ORIGIN}/realms/polka-dev
+      WEB_ORIGIN: ${POLKA_ORIGIN}
+  worker:
+    <<: *runtime
+    command: [node, apps/worker/src/main.js]
+    depends_on: { storage-setup: { condition: service_completed_successfully } }
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql://polka_worker:${WORKER_DB_PASSWORD}@postgres:5432/polka
+      POLKA_PGBOSS_PREPARED: "1"
+      S3_ACCESS_KEY: ${WORKER_S3_USER}
+      S3_SECRET_KEY: ${WORKER_S3_PASSWORD}
+      DOCUMENT_COMPACTION_ENABLED: "1"
+      WEB_ORIGIN: ${POLKA_ORIGIN}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURE: "${SMTP_SECURE:-0}"
+      SMTP_REQUIRE_TLS: "1"
+      OIDC_ISSUER: ${POLKA_ORIGIN}/realms/polka-dev
+  web:
+    <<: *runtime
+    command: [node, apps/web/server.js]
+    ports: !reset []
+    environment:
+      APP_ENV: production
+      POLKA_PUBLIC_API_URL: ${POLKA_ORIGIN}
+      POLKA_PUBLIC_UPLOAD_URL: ${POLKA_ORIGIN}
+      POLKA_PUBLIC_EVENTS_URL: ${POLKA_WS_ORIGIN}/api/v1/events
+      POLKA_PUBLIC_COLLAB_URL: ${POLKA_WS_ORIGIN}/collab
+      POLKA_PUBLIC_OIDC_AUTHORITY: ${POLKA_ORIGIN}/realms/polka-dev
+volumes:
+  proxy_data:
+  keycloak_data:
+    name: ${COMPOSE_PROJECT_NAME}_keycloak_pg_data

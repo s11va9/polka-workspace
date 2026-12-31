@@ -1,0 +1,99 @@
+Polka Internal Use License 1.0
+
+This license covers the first-party code, documentation and artwork of
+Polka distributed with this file, in source or compiled form, including
+the original portions incorporated in modified versions (the Software).
+The Licensor is the holder of the exclusive rights to those materials.
+A technical credit, contributor listing or repository account does not
+by itself establish ownership of those rights.
+
+1. Who may use Polka
+
+You may be an individual or a single legal entity, including a for-profit
+business, nonprofit, school or public agency. Each organization must obtain
+its own copy under these terms. An affiliate, customer or supplier is a
+separate organization. By exercising rights granted only by this license,
+you accept its terms. If you act for an organization, you must have its
+authority to accept them.
+
+2. Free personal and internal use
+
+The Licensor grants you a worldwide, royalty-free, nonexclusive,
+nontransferable license, without a right to sublicense, for the duration
+of the applicable exclusive rights, subject to these conditions.
+
+You may download, inspect, copy, build, install, run, test, back up, restore,
+translate, adapt and integrate the Software for your own personal use or
+your organization's internal operations. You may operate any number of
+private instances and give your employees and officers access solely for
+that internal use. You are responsible for their compliance. Keep this
+license and the applicable copyright and third-party notices with copies.
+Identify changes in your modified copies.
+
+Your organization may earn revenue in its ordinary business. For example,
+a company may use Polka internally to plan the manufacture of goods or
+manage work for its customers. Those customers may receive the results
+of your work, but may not receive the Software or access to it. Ordinary
+employee compensation and purchasing general-purpose infrastructure for
+your own deployment are permitted. These exceptions do not permit selling
+Polka-related services.
+
+3. No monetization or external supply
+
+All rights to commercialize the Software are reserved to the Licensor.
+Unless the Licensor grants separate written permission, you must not,
+directly or indirectly, yourself or through an intermediary:
+
+- sell, resell, rent, lease, sublicense, distribute or otherwise supply
+  the Software or any modified version to others, even at cost or for free,
+  except as expressly allowed in sections 2 and 4;
+- offer the Software or its functionality to third parties as a hosted,
+  managed, cloud, multi-tenant, service-bureau or API service;
+- bundle or embed it in an external product, subscription, consulting
+  engagement, appliance or service, including under a different brand;
+- receive or seek payment, advertising or referral income, sponsorship,
+  donations, non-cash consideration or other commercial benefit from
+  making the Software, access to it or a derivative offering available;
+- charge for Polka-specific development, customization, installation,
+  migration, hosting, support, maintenance, integration or training
+  for another party.
+
+These restrictions apply to the Software as supplied or as modified.
+They do not restrict the normal internal use allowed in section 2.
+Renaming the Software, using a fork, adding features or charging for
+a different part of a package does not remove these conditions.
+You cannot grant anyone else the commercial rights reserved here.
+
+4. Public repository and contributions
+
+People may view and fork the public repository on its hosting platform
+as permitted by that platform's terms. This does not grant permission to
+operate a public service or monetize a fork. You may submit suggestions
+and reports to the project's maintainers. Contributions of code or other
+copyrightable material require a separate written agreement with the
+Licensor before incorporation. This license alone does not transfer rights
+in your independent work to the Licensor.
+
+5. Other rights and termination
+
+Third-party components remain subject to their own licenses. This license
+does not restrict rights granted directly by those licenses, rights you
+have independently, or rights that applicable law does not allow the
+parties to limit. You retain your rights in your projects, documents and
+other data. No trademark license or endorsement is granted.
+
+A breach ends the permissions granted by this license. On termination,
+stop using the Software and remove your copies, except those that must
+be retained by law. Reinstatement requires written permission from the
+Licensor. All rights not expressly granted are reserved.
+
+6. Warranty and liability
+
+To the extent permitted by applicable law, the Software is provided
+"as is", without warranties of any kind, including fitness for a particular
+purpose, noninfringement or uninterrupted operation. To that extent the
+Licensor is not liable for losses arising from its use or inability to use
+it, including loss of data or interruption of business.
+
+The English text of this license governs. Translations and summaries
+are provided for convenience.

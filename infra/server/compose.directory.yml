@@ -1,0 +1,11 @@
+# Optional Keycloak trust anchor for LDAPS. Paths use infra/compose as the project directory.
+# Supply only the approved public PEM chain. Keep the directory credentials in Keycloak.
+services:
+  keycloak:
+    volumes:
+      - type: bind
+        source: ../../.local/server/directory-ca.pem
+        target: /opt/keycloak/conf/truststores/polka-directory.pem
+        read_only: true
+        bind:
+          create_host_path: false

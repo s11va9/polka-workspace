@@ -1,0 +1,47 @@
+# One HTTPS origin for a single-server installation opened by IP address and one port.
+# Certificates come from Caddy's local CA; infra/server/up.sh exports its root for browsers.
+{
+	local_certs
+	skip_install_trust
+	# Only the HTTPS port is published; no HTTP listener for redirects.
+	auto_https disable_redirects
+	# Clients send no SNI when the site is opened by IP address.
+	default_sni {$POLKA_SERVER_HOST}
+}
+
+https://{$POLKA_SERVER_HOST}:{$POLKA_SERVER_PORT} {
+	tls internal
+
+	# The Keycloak administration console is never served here: it lives on the server's loopback
+	# (http://127.0.0.1:<POLKA_KEYCLOAK_PORT>/admin/), reached through an SSH tunnel.
+	handle /admin* {
+		respond 403
+	}
+	# Administrators sign in to the master realm only through the loopback address as well.
+	handle /realms/master* {
+		respond 403
+	}
+	# Keycloak posts logout tokens to the API inside the Compose network; browsers never need it.
+	handle /api/v1/auth/backchannel-logout* {
+		respond 404
+	}
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle_path /collab* {
+		reverse_proxy collab:1234
+	}
+	handle /realms/* {
+		reverse_proxy keycloak:8080
+	}
+	handle /resources/* {
+		reverse_proxy keycloak:8080
+	}
+	# Preserve the bucket prefix, Host and query: multipart PUT is signed with SigV4.
+	handle /polka-files/* {
+		reverse_proxy minio:9000
+	}
+	handle {
+		reverse_proxy web:4173
+	}
+}

@@ -1,0 +1,84 @@
+.task-clock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.task-clock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 5px;
+  padding: 2px 5px;
+  background: color-mix(in srgb, var(--shell-panel), #3b7bd4 10%);
+  color: var(--shell-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.task-clock-chip.expired,
+.task-clock-control .expired {
+  color: #bd4555;
+}
+.task-clocks-panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.task-clock-help {
+  margin: 0;
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.task-clock-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--shell-line);
+  border-radius: 9px;
+  background: var(--shell-panel);
+}
+.task-clock-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 0 100%;
+  font-size: 12px;
+}
+.task-clock-label output {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.task-clock-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--shell-muted);
+}
+.task-clock-duration input {
+  width: 82px;
+  height: 30px;
+}
+.task-clock-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.task-clock-actions button {
+  height: 30px;
+}
+
+@media (max-width: 600px) {
+  .task-clock-actions button {
+    min-height: 40px;
+  }
+  .task-clock-duration input {
+    height: 36px;
+  }
+}

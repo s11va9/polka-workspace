@@ -1,0 +1,30 @@
+{
+  "name": "@polka/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polka/contracts": "workspace:*",
+    "@polka/api-client": "workspace:*",
+    "@polka/ui": "workspace:*",
+    "@polka/editor": "workspace:*",
+    "@polka/view-engine": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "lucide-react": "catalog:",
+    "oidc-client-ts": "catalog:",
+    "vite": "catalog:",
+    "@vitejs/plugin-react": "catalog:"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node compress-static.mjs",
+    "preview": "tsx server.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "tailwindcss": "catalog:"
+  }
+}

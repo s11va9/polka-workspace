@@ -1,0 +1,26 @@
+{
+  "en": {
+    "brand": "Polka",
+    "people": { "alice": "Alice", "bob": "Bob", "eve": "Eve" },
+    "project": "Polka launch",
+    "privateProject": "Private project",
+    "page": "Team notes",
+    "task": "Test collaboration"
+  },
+  "ru": {
+    "brand": "Полка",
+    "people": { "alice": "Алиса", "bob": "Борис", "eve": "Елена" },
+    "project": "Запуск ПОЛКИ",
+    "privateProject": "Закрытый проект",
+    "page": "Заметки команды",
+    "task": "Проверить совместную работу"
+  },
+  "zh-CN": {
+    "brand": "波尔卡",
+    "people": { "alice": "艾丽丝", "bob": "鲍勃", "eve": "伊芙" },
+    "project": "波尔卡上线",
+    "privateProject": "私密项目",
+    "page": "团队笔记",
+    "task": "测试协作"
+  }
+}

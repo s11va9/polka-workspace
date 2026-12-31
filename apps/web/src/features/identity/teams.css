@@ -1,0 +1,236 @@
+.teams-page {
+  container: teams-page/inline-size;
+}
+.teams-note,
+.teams-empty p,
+.team-card header span,
+.team-card small,
+.team-options p {
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.teams-empty {
+  margin: clamp(28px, 10vh, 110px) auto;
+  max-width: 440px;
+  text-align: center;
+}
+.teams-empty > svg {
+  color: var(--shell-accent-ink);
+  margin: auto;
+}
+.teams-empty h2 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.teams-empty p {
+  font-size: 14px;
+}
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(370px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.team-card {
+  min-width: 0;
+  padding: 16px 18px 10px;
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.team-card header,
+.team-card li,
+.team-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.team-card header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--shell-line);
+}
+.team-card h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+.team-actions {
+  gap: 2px;
+  color: var(--shell-muted);
+}
+.team-card ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.team-card li {
+  padding-block: 7px;
+  min-height: 50px;
+}
+.team-card li > small {
+  flex: none;
+}
+.team-card [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.polka-shell .team-dialog {
+  width: min(498px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  padding: clamp(16px, 3vw, 23px);
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.polka-shell .team-dialog [data-slot="dialog-header"] {
+  text-align: left;
+  gap: 8px;
+  padding-inline-end: 18px;
+}
+.polka-shell .team-dialog [data-slot="dialog-title"] {
+  font-weight: 600;
+  font-size: 18px;
+}
+.team-editor,
+.team-name {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.team-name {
+  gap: 6px;
+  font-weight: 500;
+}
+.team-picked-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 7px;
+}
+.team-picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 92px;
+  overflow: auto;
+  padding: 2px;
+}
+.team-picked button {
+  cursor: pointer;
+}
+.team-picked .person-team {
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.team-picked :is(button:focus-visible, button:hover) {
+  color: var(--shell-danger);
+}
+.team-picked svg {
+  flex: none;
+}
+.team-editor .people-search {
+  width: 100%;
+}
+.team-review {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  background: var(--shell-soft);
+  color: var(--shell-text);
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 13px;
+}
+.team-review p {
+  margin: 0;
+}
+.team-options {
+  max-height: clamp(104px, 26dvh, 255px);
+  overflow: auto;
+  padding: 2px;
+  margin-top: -9px;
+  overscroll-behavior: contain;
+}
+.team-options button[role="checkbox"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--shell-text);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  border: none;
+  width: 100%;
+  border-radius: 7px;
+  padding: 7px;
+  cursor: pointer;
+}
+.team-options button[role="checkbox"]:hover {
+  background: var(--shell-soft);
+}
+.team-options button[role="checkbox"]:disabled {
+  opacity: 0.55;
+}
+.team-options button[role="checkbox"] i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 5px;
+  border: 1px solid var(--shell-line);
+}
+.team-options button[aria-checked="true"] i {
+  color: var(--ui-primary-foreground);
+  background: var(--shell-accent);
+  border-color: var(--shell-accent);
+}
+.team-options button small {
+  display: block;
+  color: var(--shell-muted);
+}
+.polka-shell .team-editor [data-slot="dialog-footer"] {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--shell-line);
+  margin: 0;
+  background: transparent;
+}
+.polka-shell .team-editor [data-slot="dialog-footer"] button {
+  min-height: 38px;
+}
+@container teams-page (max-width:500px) {
+  .teams-page .people-search {
+    width: 100%;
+  }
+  .teams-page .people-tools > button {
+    width: 100%;
+  }
+  .team-card {
+    padding: 12px;
+  }
+  .team-card li {
+    gap: 8px;
+  }
+  .team-actions {
+    gap: 0;
+  }
+  .team-actions button {
+    width: 38px;
+    height: 40px;
+  }
+}

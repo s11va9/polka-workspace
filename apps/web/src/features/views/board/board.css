@@ -1,0 +1,1173 @@
+/* Working board follows the approved concept's density and hierarchy. */
+.polka-shell .shell-content {
+  padding-top: 10px;
+}
+.shell-board-tab {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.shell-view-tabs {
+  container: project-tabs / inline-size;
+  overflow: visible;
+  flex-wrap: nowrap;
+  gap: clamp(2px, 5% - 38px, 10px);
+  margin-bottom: 10px;
+}
+.shell-view-tabs .shell-board-tab > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: min(340px, 100%);
+  padding: 9px 12px;
+}
+.polka-shell .shell-view-tabs > .shell-more-views {
+  display: none;
+}
+.shell-more-views-menu {
+  min-width: 168px;
+}
+.shell-board-tab > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-board-menu {
+  min-width: 235px;
+  max-width: min(340px, calc(100vw - 24px));
+  color: var(--shell-text);
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  font-size: 13px;
+  padding: 6px;
+  border-radius: 8px;
+}
+.shell-board-menu.shell-board-picker {
+  /* Leave room for the name, count and check when a narrow tab truncates. */
+  min-width: min(188px, calc(100vw - 24px));
+  width: var(--anchor-width);
+  box-sizing: border-box;
+}
+.shell-board-picker [data-slot="dropdown-menu-radio-item"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 16px;
+  column-gap: 8px;
+}
+.shell-board-picker [data-slot="dropdown-menu-radio-item-indicator"] {
+  position: static;
+  grid-area: 1 / 3;
+}
+.shell-board-picker [data-slot="dropdown-menu-radio-item"] > span:not([data-slot]) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.shell-board-menu [data-slot="dropdown-menu-item"],
+.shell-board-menu [data-slot="dropdown-menu-radio-item"] {
+  padding: 8px 10px;
+  min-height: 34px;
+  font-size: 13px;
+}
+.shell-board-menu [data-slot="dropdown-menu-label"] {
+  color: var(--shell-muted);
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.shell-board-menu [data-highlighted] {
+  background: var(--shell-soft);
+}
+.shell-board-picker small {
+  color: var(--shell-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shell-task-toolbar {
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 10px;
+  min-height: 32px;
+}
+.board-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 6px;
+  padding: 0 7px;
+  max-width: 190px;
+  color: var(--shell-muted);
+}
+.shell-task-toolbar .board-filter select {
+  border: 0;
+  min-height: 30px;
+  font-size: 12px;
+  padding: 4px 0;
+  min-width: 0;
+  max-width: 150px;
+  background: transparent;
+}
+.polka-shell .board-sort {
+  min-height: 32px;
+  font-size: 12px;
+  padding: 4px 8px;
+  gap: 5px;
+  background: var(--shell-panel);
+  color: var(--shell-muted);
+  border: 1px solid var(--shell-line);
+}
+.polka-shell .board-sort[aria-pressed="true"] {
+  color: var(--shell-blue);
+  background: var(--shell-soft);
+}
+.shell-task-search {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 6px;
+  padding-left: 8px;
+  max-width: 205px;
+}
+.polka-shell .shell-task-search input {
+  border: 0;
+  min-height: 30px;
+  font-size: 12px;
+  padding: 5px 7px;
+  width: 165px;
+  background: transparent;
+  box-shadow: none;
+}
+.board-tools {
+  border: 1px solid var(--shell-line);
+  background: var(--shell-panel);
+  border-radius: 6px;
+  color: var(--shell-muted);
+  height: 32px;
+  width: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.board-tools-menu {
+  color: var(--shell-text);
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  min-width: 190px;
+  padding: 5px;
+}
+.board-tools-menu [data-slot="dropdown-menu-item"] {
+  padding: 9px;
+  font-size: 13px;
+}
+.board-filter-note,
+.board-note {
+  font-size: 12px;
+  color: var(--shell-muted);
+  margin: 0 0 10px;
+}
+.board-filter-note button {
+  color: var(--shell-blue);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+.shell-board {
+  gap: 13px;
+  min-height: max(480px, calc(100dvh - 230px));
+  align-items: stretch;
+}
+.shell-column {
+  --board-tone: #705098;
+  --board-tint: #f6f3fa;
+  border: 1px solid color-mix(in srgb, var(--shell-line), var(--board-tone) 20%);
+  background: var(--board-tint);
+  border-radius: 11px;
+  flex: 0 0 260px;
+  padding: 9px 7px;
+}
+.shell-column.purple {
+  --board-tone: #705098;
+  --board-tint: #f6f3fa;
+}
+.shell-column.blue {
+  --board-tone: #37699f;
+  --board-tint: #f1f5fb;
+}
+.shell-column.orange {
+  --board-tone: #a06427;
+  --board-tint: #fcf6ef;
+}
+.shell-column.sage {
+  --board-tone: #3f7857;
+  --board-tint: #f1f7f3;
+}
+.shell-column.rose {
+  --board-tone: #b46676;
+  --board-tint: #fbf3f4;
+}
+.shell-column.sand {
+  --board-tone: #8c7050;
+  --board-tint: #f7f2eb;
+}
+[data-theme="dark"] .shell-column {
+  --board-tone: #bea5d7;
+  background: color-mix(in srgb, var(--shell-bg), var(--shell-panel) 65%);
+  border-color: color-mix(in srgb, var(--shell-line), var(--shell-bg) 35%);
+}
+/* Keep empty lanes available for dropping and panning while their chrome recedes. */
+.polka-shell .shell-column:has(.shell-column-empty) {
+  border-color: transparent;
+  background: linear-gradient(to bottom, var(--board-tint), transparent 150px);
+}
+.polka-shell[data-theme="dark"] .shell-column:has(.shell-column-empty) {
+  background: linear-gradient(to bottom, var(--shell-panel), transparent 150px);
+}
+[data-theme="dark"] .shell-column.blue {
+  --board-tone: #a0bfe2;
+}
+[data-theme="dark"] .shell-column.orange {
+  --board-tone: #e5b883;
+}
+[data-theme="dark"] .shell-column.sage {
+  --board-tone: #a0c6ab;
+}
+[data-theme="dark"] .shell-column.rose {
+  --board-tone: #dba6b2;
+}
+[data-theme="dark"] .shell-column.sand {
+  --board-tone: #d3bb98;
+}
+.polka-shell[data-theme="dark"] .shell-task-avatar {
+  color: color-mix(in srgb, var(--avatar), white 72%);
+}
+.board-column-heading > header {
+  min-height: 54px;
+  padding: 3px 5px 9px;
+  gap: 6px;
+}
+.shell-column h2 {
+  font-size: 14px;
+  color: var(--shell-text);
+  gap: 6px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.shell-column h2 > span {
+  color: var(--board-tone);
+}
+.board-column-heading .board-column-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  min-height: 20px;
+  padding-inline: 5px;
+  margin-left: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--shell-muted) 13%, transparent);
+  color: var(--shell-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.board-column-actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-inline-start: auto;
+  flex: none;
+}
+.board-column-progress {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0 5px 4px;
+  color: var(--board-tone);
+}
+.board-column-progress progress {
+  appearance: none;
+  border: 0;
+  height: 6px;
+  border-radius: 6px;
+  width: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--board-tone), transparent 90%);
+}
+.board-column-progress progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--board-tone), transparent 90%);
+  border-radius: 6px;
+}
+.board-column-progress progress::-webkit-progress-value {
+  background: var(--board-tone);
+  border-radius: 6px;
+}
+.board-column-progress progress::-moz-progress-bar {
+  background: var(--board-tone);
+  border-radius: 6px;
+}
+.board-column-progress small {
+  font-size: 10px;
+  min-width: 28px;
+  text-align: right;
+}
+.board-progress-caption {
+  display: block;
+  margin: 0 5px 9px;
+  font-size: 10px;
+  color: var(--shell-muted);
+}
+.polka-shell .board-column-actions > button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--shell-muted);
+}
+.polka-shell .board-column-actions > button:is(:hover, :focus-visible) {
+  background: var(--shell-soft);
+  color: var(--shell-text);
+}
+@media (pointer: coarse) {
+  .polka-shell .board-column-actions > button {
+    width: 36px;
+    height: 38px;
+  }
+}
+.polka-shell .shell-task-card {
+  gap: 7px;
+  padding: 10px 10px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--shell-line);
+  box-shadow: 0 2px 4px #18243a05;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: visible;
+}
+.polka-shell .shell-task-card.board-card-found {
+  border-color: var(--shell-accent-ink);
+  box-shadow: inset 0 0 0 2px var(--shell-accent-ink);
+  scroll-margin: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .polka-shell .shell-task-card.board-card-found {
+    animation: board-card-pulse 620ms ease-in-out 2;
+  }
+}
+@keyframes board-card-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+.shell-task-card[draggable="true"] {
+  cursor: grab;
+}
+.shell-task-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+.shell-task-card[draggable="true"]:hover {
+  border-color: color-mix(in srgb, var(--shell-line), var(--board-tone) 40%);
+}
+.shell-task-title-row {
+  align-items: flex-start;
+  gap: 6px;
+}
+.shell-task-open {
+  line-height: 1.45;
+}
+.shell-task-open b {
+  font-size: 13px;
+  font-weight: 650;
+}
+.shell-task-avatars {
+  margin-inline-start: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.polka-shell .shell-task-avatar {
+  --avatar: #4d6c99;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--avatar), black 27%);
+  background: color-mix(in srgb, var(--shell-panel), var(--avatar) 16%);
+  box-shadow: 0 0 0 2px var(--shell-panel);
+}
+a.shell-task-avatar {
+  text-decoration: none;
+}
+a.shell-task-avatar:is(:hover, :focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--shell-blue);
+}
+@media (pointer: coarse) {
+  .polka-shell .shell-task-avatar {
+    width: 27px;
+    height: 27px;
+  }
+  .polka-shell .shell-task-avatar + .shell-task-avatar {
+    margin-left: 0;
+  }
+}
+.shell-task-avatar + .shell-task-avatar {
+  margin-left: -5px;
+}
+.shell-task-avatar.tone-1 {
+  --avatar: #7a52c2;
+}
+.shell-task-avatar.tone-2 {
+  --avatar: #2f8a57;
+}
+.shell-task-avatar.tone-3 {
+  --avatar: #b26a1d;
+}
+.shell-task-avatar.tone-4 {
+  --avatar: #c2414f;
+}
+.shell-task-avatar.tone-5 {
+  --avatar: #23838f;
+}
+.shell-task-avatar.more {
+  --avatar: #6b7686;
+}
+/* Type, priority, clocks and field stickers share one wrapping row of equal-height chips. */
+.task-priority {
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--shell-panel);
+}
+.task-priority.high {
+  color: #b2404c;
+  background: #ffecef;
+}
+.task-priority.medium {
+  color: #8a5f12;
+  background: color-mix(in srgb, var(--shell-panel), #d9a520 16%);
+}
+.task-priority.low {
+  color: var(--shell-muted);
+  background: var(--shell-soft);
+}
+
+.task-type {
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--shell-soft);
+  color: var(--shell-muted);
+}
+.task-type.bug {
+  color: #922338;
+  background: color-mix(in srgb, var(--shell-panel), #d74e60 12%);
+}
+.polka-shell[data-theme="dark"] .task-type.bug {
+  color: #ffb6c1;
+}
+.polka-shell .task-preview-meta .task-board-priority[data-priority="high"] {
+  --priority-ink: #913e0b;
+}
+.polka-shell[data-theme="dark"] .task-preview-meta .task-board-priority[data-priority="high"] {
+  --priority-ink: #ffbf88;
+}
+.task-type.feature {
+  color: var(--shell-blue);
+  background: color-mix(in srgb, var(--shell-panel), #5294e9 12%);
+}
+
+.polka-shell[data-theme="dark"] .task-priority.high {
+  background: #583039;
+  color: #ffc0c8;
+}
+.polka-shell[data-theme="dark"] .task-priority.medium {
+  background: color-mix(in srgb, var(--shell-panel), #d9a520 28%);
+  color: #f3dc95;
+}
+
+.polka-shell .task-preview-meta {
+  color: var(--shell-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  margin: 0;
+}
+.task-preview-meta > :is(.task-clock-chips, .task-stickers) {
+  display: contents;
+}
+.task-preview-meta :is(.task-type, .task-priority, .task-clock-chip, .task-sticker) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.task-preview-meta .task-sticker {
+  max-width: 100%;
+  color: var(--shell-text);
+  background: var(--shell-soft);
+}
+/* Field stickers are told apart from type and priority by a colour dot on a neutral chip. */
+.task-preview-meta .task-sticker:not(.plain)::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sticker);
+}
+.polka-shell[data-theme="dark"] .task-preview-meta .task-sticker {
+  color: var(--shell-text);
+  background: var(--shell-soft);
+}
+/* Footer: date | quick sticker | (list status) | counters; an expanded checklist takes the next row. */
+.polka-shell .shell-task-bottom {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 6px;
+  min-height: 22px;
+  position: relative;
+}
+.shell-task-bottom > .shell-task-due {
+  grid-column: 1;
+}
+.shell-task-bottom > .quick-stickers {
+  grid-column: 2;
+}
+.shell-task-bottom > .shell-task-status {
+  grid-column: 3;
+}
+.shell-task-bottom > .task-structure-summary {
+  grid-column: 4;
+}
+.shell-task-due.today {
+  color: var(--shell-warning);
+}
+.shell-task-due.overdue {
+  color: var(--shell-danger);
+}
+.shell-task-bottom .task-structure-summary {
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  display: flex;
+  white-space: nowrap;
+}
+.polka-shell .shell-task-bottom .task-structure-summary [data-slot="button"] {
+  background: transparent;
+  padding: 0 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  gap: 3px;
+}
+@media (min-width: 641px) {
+  .polka-shell .shell-task-bottom .task-structure-summary [data-slot="button"] {
+    min-height: 22px;
+    height: 22px;
+  }
+}
+.shell-task-bottom .task-structure-summary + div:not([hidden]) {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  border-top: 1px solid var(--shell-line);
+  padding-top: 8px;
+}
+.shell-task-card.completed .shell-task-open b {
+  color: var(--shell-muted);
+}
+.polka-shell .board-new-column {
+  flex: 0 0 220px;
+  align-self: flex-start;
+  min-height: 52px;
+  background: transparent;
+  color: var(--shell-accent-ink);
+  border: 1px dashed var(--shell-accent);
+  gap: 7px;
+}
+.board-cover {
+  height: 42px;
+  border-radius: 5px;
+  margin: -3px -3px 3px;
+  background: #eee;
+}
+.board-cover.purple,
+.board-tone.purple {
+  background: #ede4f5;
+  color: #705098;
+}
+.board-cover.blue,
+.board-tone.blue {
+  background: #e1edfb;
+  color: #37699f;
+}
+.board-cover.orange,
+.board-tone.orange {
+  background: #fae7d3;
+  color: #a06427;
+}
+.board-cover.sage,
+.board-tone.sage {
+  background: #ddefe4;
+  color: #3f7857;
+}
+.board-cover.rose,
+.board-tone.rose {
+  background: #f5dfe5;
+  color: #b46676;
+}
+.board-cover.sand,
+.board-tone.sand {
+  background: #eee3d1;
+  color: #8c7050;
+}
+.board-tone {
+  border-radius: 5px;
+  font-size: 11px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.shell-board-menu .board-tone {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+}
+.board-management {
+  width: min(940px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  color: var(--shell-text);
+  background: var(--shell-panel);
+}
+.board-management fieldset {
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--shell-line);
+  min-width: 0;
+  margin-top: 15px;
+}
+.board-management legend {
+  font-size: 14px;
+  font-weight: 650;
+  padding: 0 5px;
+}
+.board-settings-list {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 14px;
+}
+.board-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
+.board-settings-row.selected {
+  border-color: var(--shell-accent);
+}
+.board-settings-row input {
+  flex: 1;
+  min-width: 130px;
+  max-width: 280px;
+}
+.board-settings-row select {
+  max-width: 110px;
+}
+.board-pick {
+  background: none;
+  border: 0;
+  color: var(--shell-muted);
+  font-size: 12px;
+  max-width: 125px;
+}
+.polka-shell .board-management button {
+  font-size: 12px;
+  min-height: 32px;
+  gap: 4px;
+  padding: 5px 8px;
+}
+.board-management .board-new-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+.board-new-form input {
+  flex: 1;
+  min-width: 140px;
+}
+.board-management select,
+.board-move-dialog select,
+.board-create-dialog select {
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+  border-radius: 6px;
+  color: var(--shell-text);
+  font-size: 13px;
+  padding: 7px;
+  max-width: 100%;
+  min-width: 0;
+}
+.board-management p {
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+.board-management [role="alert"],
+.board-move-dialog [role="alert"] {
+  color: #b64036;
+}
+.polka-shell .board-move-dialog {
+  width: min(450px, calc(100vw - 28px));
+  max-width: 450px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+}
+.shell-task-dialog .board-move-dialog {
+  box-shadow:
+    0 14px 40px rgb(0 0 0 / 18%),
+    0 0 0 100vmax rgb(12 18 28 / 30%);
+}
+.board-move-dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.polka-shell .shell-sidebar-create {
+  background: #916b44;
+  color: white;
+  gap: 8px;
+  justify-content: flex-start;
+  margin-top: auto;
+  border-radius: 6px;
+}
+.polka-shell[data-theme="dark"] .shell-sidebar-create {
+  background: var(--shell-accent);
+  color: var(--shell-on-accent);
+}
+.polka-shell[data-theme="dark"] .shell-sidebar-create:hover {
+  background: color-mix(in srgb, var(--shell-accent), var(--shell-text) 18%);
+}
+.shell-sidebar-create + .shell-user {
+  margin-top: 0;
+}
+@media (max-width: 720px) {
+  .shell-view-tabs {
+    gap: 3px;
+  }
+  .shell-view-tabs .shell-board-tab > button {
+    max-width: 225px;
+  }
+  .shell-task-toolbar {
+    gap: 5px;
+  }
+  .shell-task-toolbar > span {
+    margin-left: 0;
+  }
+  .board-filter {
+    max-width: 160px;
+  }
+  .shell-task-search {
+    max-width: calc(100vw - 65px);
+  }
+  .shell-board {
+    min-height: calc(100dvh - 295px);
+  }
+  .shell-column {
+    flex-basis: 260px;
+  }
+  .board-management {
+    width: calc(100vw - 24px);
+  }
+  .board-settings-row input {
+    max-width: 100%;
+  }
+  .board-new-form button {
+    width: 100%;
+  }
+  .board-settings-row {
+    gap: 6px;
+  }
+  .board-management select {
+    min-height: 38px;
+  }
+}
+
+/* Native hidden must win over generic button display rules. */
+.polka-shell [hidden] {
+  display: none !important;
+}
+
+/* Sidebar stays usable with long project names and many projects. */
+.polka-shell {
+  font-synthesis: weight;
+}
+.polka-shell .shell-sidebar > :not(.project-nav) {
+  flex-shrink: 0;
+}
+.polka-shell .shell-sidebar .project-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  grid-auto-rows: minmax(39px, auto);
+}
+.polka-shell .project-nav button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.polka-shell .project-nav button > small {
+  flex-shrink: 0;
+}
+.polka-shell .shell-column h2 > span {
+  font-size: 8px;
+}
+
+.polka-shell .project-nav {
+  grid-template-columns: minmax(0, 1fr);
+}
+.polka-shell .project-nav button {
+  min-width: 0;
+}
+/* shadcn surfaces inherit the working shell's theme tokens. */
+.polka-shell {
+  --background: var(--shell-panel);
+  --foreground: var(--shell-text);
+  --muted: var(--shell-soft);
+  --muted-foreground: var(--shell-muted);
+  --border: var(--shell-line);
+  --input: var(--shell-control);
+  --popover: var(--shell-raised);
+  --popover-foreground: var(--shell-text);
+  --primary: var(--shell-accent);
+  --primary-foreground: var(--shell-on-accent);
+}
+
+/* Keep the workspace and column controls visible while reading a long board. */
+.polka-shell .shell-main {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.polka-shell .shell-topbar {
+  flex: none;
+}
+.polka-shell .shell-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.polka-shell .shell-content[data-board-page="true"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+.shell-content[data-board-page="true"] > :not(.shell-task-host) {
+  flex-shrink: 0;
+}
+.shell-content[data-board-page="true"] > .shell-task-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shell-content[data-board-page="true"] .shell-tasks {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shell-content[data-board-page="true"] .shell-tasks > :not(.shell-board) {
+  flex-shrink: 0;
+}
+.shell-content[data-board-page="true"] .shell-board {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: hidden;
+}
+.polka-shell .shell-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.board-column-heading {
+  flex: none;
+  padding: 0 2px 8px;
+}
+.board-column-tasks {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1px 2px;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+}
+.board-column-tasks:focus-visible {
+  outline: 2px solid var(--shell-blue);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+@media (max-width: 700px) {
+  .polka-shell .shell-content {
+    padding-block-start: 4px;
+  }
+  .polka-shell .shell-view-tabs {
+    margin-bottom: 6px;
+    gap: 2px;
+  }
+}
+/* Available space also changes when the sidebar is dragged on a desktop. */
+@container project-tabs (max-width: 930px) {
+  .polka-shell .shell-view-tabs > button,
+  .polka-shell .shell-view-tabs .shell-board-tab > button {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@container project-tabs (max-width: 720px) {
+  .polka-shell .shell-view-tabs > .shell-secondary-view {
+    display: none;
+  }
+  .polka-shell .shell-view-tabs > .shell-more-views {
+    display: inline-flex;
+  }
+  .polka-shell .shell-view-tabs .shell-board-tab > button {
+    max-width: min(310px, 100%);
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .polka-shell .shell-task-toolbar {
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+    margin-block: 6px 10px;
+  }
+  .polka-shell .shell-task-toolbar > span {
+    align-self: flex-start;
+    line-height: 40px;
+  }
+}
+
+@media (max-height: 550px) {
+  .polka-shell .shell-content[data-board-page="true"] {
+    display: block;
+    overflow: auto;
+  }
+  .shell-content[data-board-page="true"] .shell-board {
+    min-height: max(270px, 72dvh);
+    height: max(270px, 72dvh);
+    flex: none;
+  }
+}
+
+.polka-shell .shell-task-open b {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.polka-shell .shell-task-card {
+  padding: 10px 10px 8px;
+  gap: 7px;
+  border-color: color-mix(in srgb, var(--shell-line), #7b8fa6 10%);
+  box-shadow: 0 2px 5px #17243a04;
+}
+.polka-shell[data-theme="dark"] .shell-board .shell-task-card {
+  background: var(--shell-raised);
+  border-color: var(--shell-line);
+}
+.polka-shell[data-theme="dark"] .shell-board .shell-task-card:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--shell-line), var(--shell-muted) 35%);
+}
+.polka-shell .shell-task-card:hover {
+  border-color: color-mix(in srgb, var(--shell-line), #577397 45%);
+  box-shadow: 0 4px 12px #17243a0a;
+}
+.task-preview-meta:empty {
+  display: none;
+}
+/* Override the shared Dialog sm:max-w-sm cap for the board manager. */
+.polka-shell .board-management {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: min(1120px, calc(100vw - 32px));
+}
+.polka-shell .board-settings-row {
+  gap: 8px;
+}
+.polka-shell .board-settings-row input {
+  min-width: 180px;
+  max-width: none;
+}
+.polka-shell .board-pick {
+  max-width: 200px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .polka-shell .board-management {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+  .polka-shell .board-settings-row input {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+}
+.polka-shell .shell-column-empty {
+  margin: 0 7px 8px;
+  padding: 8px 0;
+  text-align: start;
+}
+/* Toolbar filters: the focus ring wraps the whole control, icon included, not just the inner select. */
+.polka-shell :is(.board-filter, .shell-task-search):focus-within {
+  border-color: var(--shell-blue);
+  outline: 2px solid color-mix(in srgb, var(--shell-blue), transparent 55%);
+  outline-offset: 1px;
+  color: var(--shell-blue);
+}
+.polka-shell :is(.board-filter, .shell-task-search):has(:focus-visible) {
+  outline: 3px solid var(--shell-blue);
+  outline-offset: 2px;
+}
+.polka-shell :is(.board-filter, .shell-task-search) :is(select, input):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+/* A reader's card with no date, counters or sticker button drops the empty footer row. */
+.polka-shell
+  .shell-task-bottom:not(
+    :has(> .shell-task-due > svg, > .quick-stickers, > .shell-task-status, > .task-structure-summary > *)
+  ) {
+  display: none;
+}
+.column-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.column-swatch.purple {
+  background: #9869c2;
+}
+.column-swatch.blue {
+  background: #5289bb;
+}
+.column-swatch.orange {
+  background: #ca854a;
+}
+.column-swatch.sage {
+  background: #6caa84;
+}
+.column-swatch.rose {
+  background: #cd8796;
+}
+.column-swatch.sand {
+  background: #b49a74;
+}
+.polka-shell .column-tone-popup {
+  width: max-content;
+  min-width: 0;
+  padding: 5px;
+  background: var(--shell-raised);
+  color: var(--shell-text);
+  border: 1px solid var(--shell-line);
+}
+.column-tone-popup [role="group"] {
+  display: flex;
+}
+.column-tone-popup [role="menuitemradio"] {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+}
+.column-tone-popup [role="menuitemradio"] > span:not(.column-swatch) {
+  display: none;
+}
+.column-tone-popup [aria-checked="true"] .column-swatch {
+  outline: 2px solid var(--shell-text);
+  outline-offset: 2px;
+}
+.column-tone-popup [data-highlighted] {
+  background: var(--shell-soft);
+}
+.board-column-accounting {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--shell-muted);
+  font-size: 12px;
+  max-width: 100%;
+}
+.board-management .board-column-accounting select {
+  flex: none;
+  inline-size: 136px;
+}
+.board-new-form:has(.board-column-accounting) {
+  align-items: center;
+}
+.shell-board .board-column-tasks,
+.shell-board .shell-column-empty,
+.shell-board[data-arrange="true"] .board-column-heading > header {
+  touch-action: pan-y pinch-zoom;
+}
+.shell-board[data-arrange="true"] .board-column-heading > header,
+.shell-board .board-column-tasks {
+  cursor: grab;
+}
+.shell-board[data-arrange="true"] .board-column-heading > header,
+.shell-board[data-gesture],
+.shell-board .shell-column-empty {
+  user-select: none;
+}
+.shell-board[data-gesture] {
+  cursor: grabbing;
+}
+.shell-board .shell-column[data-dragging] {
+  opacity: 0.65;
+}
+.shell-board .shell-column[data-drop-edge="before"] {
+  box-shadow: inset 3px 0 var(--shell-accent);
+}
+.shell-board .shell-column[data-drop-edge="after"] {
+  box-shadow: inset -3px 0 var(--shell-accent);
+}

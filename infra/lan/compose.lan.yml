@@ -1,0 +1,70 @@
+# Development stand reachable from the local network over HTTPS through one origin:
+#   https://${POLKA_LAN_HOST}/  →  web, /api → api, /collab → collab, /realms → Keycloak.
+# Start with: sh infra/lan/up.sh   (never alone; it extends infra/compose/compose.yml)
+services:
+  proxy:
+    image: caddy:2-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      POLKA_LAN_HOST: ${POLKA_LAN_HOST:?set by infra/lan/up.sh}
+    ports:
+      - "${POLKA_LAN_HOST}:443:443"
+      - "${POLKA_LAN_HOST}:80:80"
+    volumes:
+      - ${POLKA_LAN_DIR:?set by infra/lan/up.sh}/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy_data:/data
+    depends_on: [web, api, collab, keycloak]
+  keycloak:
+    # Fixed public hostname: browser tokens carry https://${POLKA_LAN_HOST} as issuer.
+    command:
+      [
+        start-dev,
+        --import-realm,
+        "--hostname=https://${POLKA_LAN_HOST}",
+        --proxy-headers=xforwarded,
+        --hostname-backchannel-dynamic=true,
+      ]
+  # Mail trap until a real SMTP provider exists: invitations and sign-in codes stay on this machine.
+  # The inbox (http://127.0.0.1:8025) is local-only because messages contain codes and invite links.
+  mail:
+    image: axllent/mailpit@sha256:b68349e3a014b90c5610bfb26b2ae36f3892d7b8cf25ee140c6c71c98d2fcf48 # v1.31.4, MIT
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "5000"
+    ports: ["127.0.0.1:8025:8025"]
+    volumes: [mail_data:/data]
+  api:
+    environment:
+      S3_PUBLIC_ENDPOINT: https://${POLKA_LAN_HOST}
+      OIDC_ISSUER: https://${POLKA_LAN_HOST}/realms/polka-dev
+      WEB_ORIGIN: https://${POLKA_LAN_HOST}
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      SMTP_FROM: ПОЛКА <polka@polka.test>
+  collab:
+    environment:
+      OIDC_ISSUER: https://${POLKA_LAN_HOST}/realms/polka-dev
+      WEB_ORIGIN: https://${POLKA_LAN_HOST}
+  worker:
+    environment:
+      # All LAN readers use the checkpoint-aware main image; rollback requires the same readers.
+      DOCUMENT_COMPACTION_ENABLED: "${POLKA_DOCUMENT_COMPACTION_ENABLED:-1}"
+      # Links in invitation mail point to the stand's HTTPS address.
+      WEB_ORIGIN: https://${POLKA_LAN_HOST}
+      SMTP_HOST: mail
+      SMTP_PORT: "1025"
+      SMTP_FROM: ПОЛКА <polka@polka.test>
+      OIDC_ISSUER: https://${POLKA_LAN_HOST}/realms/polka-dev
+  web:
+    environment:
+      POLKA_PUBLIC_API_URL: https://${POLKA_LAN_HOST}
+      POLKA_PUBLIC_UPLOAD_URL: https://${POLKA_LAN_HOST}
+      POLKA_PUBLIC_EVENTS_URL: wss://${POLKA_LAN_HOST}/api/v1/events
+      POLKA_PUBLIC_COLLAB_URL: wss://${POLKA_LAN_HOST}/collab
+      POLKA_PUBLIC_OIDC_AUTHORITY: https://${POLKA_LAN_HOST}/realms/polka-dev
+volumes:
+  proxy_data:
+  mail_data:

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="28" viewBox="0 0 132 28" role="img" aria-label="EN · RU · ZH">
+  <title>EN · RU · ZH</title>
+  <rect x=".5" y=".5" width="131" height="27" rx="7" fill="#4c3919" stroke="#ffda86" stroke-opacity=".44"/>
+  <g transform="translate(9 6)" fill="none" stroke="#ffda86" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.6"/><path d="M2 8h12M8 1.4c4 3.8 4 9.4 0 13.2M8 1.4c-4 3.8-4 9.4 0 13.2"/></g>
+  <text x="77" y="18.5" fill="#fffaf0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">EN · RU · ZH</text>
+</svg>

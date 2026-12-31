@@ -1,0 +1,58 @@
+name: Polka checks
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: polka-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - id: build
+        run: docker build -f infra/docker/app.Dockerfile -t polka/app:quality .
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: docker run --rm polka/app:quality pnpm format:check
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: docker run --rm polka/app:quality pnpm typecheck
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: docker run --rm polka/app:quality pnpm lint
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: docker run --rm polka/app:quality pnpm audit --audit-level=high
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: docker run --rm polka/app:quality pnpm test
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      POLKA_CHECK_PROJECT: polka-check-ci
+      POLKA_CHECK_TOKEN_LIFESPAN: "60"
+      POLKA_SHORT_TOKEN_TEST: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check public source package
+        run: |
+          python3 -B -m unittest discover -s tests/release
+          python3 -B scripts/release/source.py --check
+      - name: Validate planning in the development checkout
+        if: ${{ hashFiles('planning/**', 'tools/plan/**') != '' }}
+        run: python3 tools/plan/validate.py
+      - name: Backup guards
+        run: python3 -B -m unittest discover -s tests/backup
+      - name: Worker health probe
+        run: python3 -B -m unittest discover -s tests/ops
+      - name: Build production runtime
+        run: docker build -f infra/docker/app.Dockerfile --target runtime -t polka/app:server .
+      - name: Generated secrets absent from tracked files
+        run: python3 -B scripts/test/secrets.py
+      - name: Disposable project cleanup guards
+        run: sh scripts/test/check-guard.sh
+      - name: Isolated formatting, contracts, boundaries, types, tests, recovery and Chromium
+        run: sh scripts/test/check.sh --e2e
+      - name: Known Node production vulnerabilities
+        run: sh scripts/docker.sh run --rm polka/app:check pnpm audit --prod --audit-level=high

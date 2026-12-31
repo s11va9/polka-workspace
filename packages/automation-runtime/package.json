@@ -1,0 +1,14 @@
+{
+  "name": "@polka/automation-runtime",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@polka/contracts": "workspace:*",
+    "@polka/kernel": "workspace:*",
+    "rrule-temporal": "catalog:",
+    "@polka/db": "workspace:*",
+    "@polka/identity-port": "workspace:*"
+  }
+}

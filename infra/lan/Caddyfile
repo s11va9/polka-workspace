@@ -1,0 +1,46 @@
+# One HTTPS origin for the development stand in the local network.
+# Certificates come from Caddy's local CA (root: infra/lan/up.sh prints how to export it).
+{
+	local_certs
+	skip_install_trust
+	# Clients send no SNI when the site is opened by IP address.
+	default_sni {$POLKA_LAN_HOST}
+}
+
+https://{$POLKA_LAN_HOST} {
+	tls internal
+
+	# Keycloak administration (admin console; the master realm goes through /realms/* below) is open to
+	# every client of the development stand. The master realm login has brute force
+	# detection (sync_realm.py).
+	handle /admin* {
+		reverse_proxy keycloak:8080
+	}
+	# Keycloak posts logout tokens to the API inside the Compose network; browsers never need it.
+	handle /api/v1/auth/backchannel-logout* {
+		respond 404
+	}
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle_path /collab* {
+		reverse_proxy collab:1234
+	}
+	handle /realms/* {
+		reverse_proxy keycloak:8080
+	}
+	handle /resources/* {
+		reverse_proxy keycloak:8080
+	}
+	# Preserve the bucket prefix, Host and query: multipart PUT is signed with SigV4.
+	handle /polka-files/* {
+		reverse_proxy minio:9000
+	}
+	handle {
+		reverse_proxy web:4173
+	}
+}
+
+http://{$POLKA_LAN_HOST} {
+	redir https://{host}{uri} permanent
+}

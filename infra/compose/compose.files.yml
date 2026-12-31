@@ -1,0 +1,31 @@
+# Private scanner, shared by normal dev, LAN and isolated check deployments.
+services:
+  clamav:
+    image: clamav/clamav@sha256:ebec5bc138401b36ae987caa1a3fa3c3b2a21ed3d51f0bfa5852825e663e67b0
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [NET_RAW]
+    mem_limit: 3g
+    cpus: 2
+    environment:
+      TZ: UTC
+      CLAMD_CONF_StreamMaxLength: 25M
+      CLAMD_CONF_MaxFileSize: 25M
+      CLAMD_CONF_MaxScanSize: 100M
+      CLAMD_CONF_AlertExceedsMax: "yes"
+      CLAMD_CONF_AlertEncrypted: "yes"
+    volumes:
+      - clamav_definitions:/var/lib/clamav
+      - ../clamav/health.sh:/health.sh:ro
+    healthcheck:
+      test: [CMD, sh, /health.sh]
+      interval: 10s
+      timeout: 8s
+      start_period: 180s
+      retries: 30
+  worker:
+    environment: { CLAMAV_HOST: clamav, CLAMAV_PORT: "3310", TZ: UTC }
+  check:
+    environment: { CLAMAV_TEST_HOST: clamav, TZ: UTC }
+volumes:
+  clamav_definitions:

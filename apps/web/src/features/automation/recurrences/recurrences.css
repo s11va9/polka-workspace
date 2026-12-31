@@ -1,0 +1,177 @@
+.work-template-switch {
+  margin-bottom: 20px;
+}
+.recurrences > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.recurrence-list {
+  display: grid;
+  gap: 10px;
+}
+.recurrence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--ui-background);
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.recurrence-symbol {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ui-muted);
+  color: var(--ui-primary);
+}
+.recurrence-body {
+  min-width: 0;
+  flex: 1;
+}
+.recurrence-body h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.recurrence-body p {
+  margin: 4px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.recurrence-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 330px;
+}
+.recurrence-state {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--ui-muted);
+}
+.recurrence-state[data-state="active"] {
+  color: var(--ui-primary);
+}
+.recurrence-attention {
+  color: var(--ui-foreground) !important;
+}
+.recurrence-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--ui-background);
+  border: 1px dashed var(--ui-border);
+  border-radius: 12px;
+}
+.recurrence-empty h3 {
+  margin: 12px 0 0;
+}
+.recurrence-empty p {
+  max-width: 420px;
+}
+.recurrence-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.recurrence-form-grid label {
+  min-width: 0;
+}
+.recurrence-weekdays {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.recurrence-weekdays label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.recurrence-preview {
+  background: var(--ui-muted);
+  border-radius: 8px;
+  padding: 14px;
+}
+.recurrence-preview h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.recurrence-preview ol {
+  padding-left: 20px;
+}
+.recurrence-preview li span {
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+  margin-left: 6px;
+}
+.recurrence-preview p {
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+}
+.recurrence-history {
+  display: grid;
+  gap: 8px;
+}
+.recurrence-history article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+@media (max-width: 600px) {
+  .recurrences > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .recurrence-row {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 10px;
+  }
+  .recurrence-row-actions {
+    max-width: 100%;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .recurrence-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* A select's intrinsic option width must never widen a mobile dialog's grid track. */
+.recurrence-dialog .work-template-editor,
+.recurrence-dialog .work-template-editor > *,
+.recurrence-dialog fieldset > *,
+.recurrence-dialog label {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.recurrence-dialog select,
+.recurrence-dialog input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.recurrence-dialog .recurrence-weekdays label {
+  flex-direction: row;
+}
+.recurrence-dialog .recurrence-weekdays input {
+  width: auto;
+}

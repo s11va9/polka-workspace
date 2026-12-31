@@ -1,0 +1,76 @@
+.milestone-review {
+  margin-block: 16px;
+  padding-block: 12px;
+  border-block: 1px solid var(--ui-border);
+  overflow-wrap: anywhere;
+}
+.milestone-review header,
+.milestone-review-form > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.milestone-review header {
+  justify-content: space-between;
+}
+.milestone-review h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.milestone-review > p,
+.milestone-entry p,
+.milestone-entry dt {
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+}
+.milestone-entry {
+  padding-block: 10px;
+  font-size: 14px;
+}
+.milestone-entry p {
+  margin: 4px 0;
+}
+.milestone-entry dl {
+  display: grid;
+  gap: 3px;
+  margin: 9px 0;
+}
+.milestone-entry dd {
+  margin: 0 0 5px;
+  white-space: pre-wrap;
+}
+.milestone-entry a,
+.milestone-review summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.milestone-review summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.milestone-review-form {
+  display: grid;
+  gap: 9px;
+  margin-block: 12px;
+}
+.milestone-review-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.milestone-review-form textarea,
+.milestone-review-form select {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  color: var(--ui-foreground);
+  background: var(--ui-background);
+}
+.milestone-review-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}

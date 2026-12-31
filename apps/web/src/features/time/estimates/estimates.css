@@ -1,0 +1,529 @@
+.task-estimate {
+  margin: 18px 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--ui-foreground);
+}
+.task-estimate header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.task-estimate h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.estimate-summary {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.estimate-summary span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.estimate-summary strong {
+  color: var(--ui-foreground);
+  text-align: right;
+}
+.estimate-form {
+  display: grid;
+  gap: 12px;
+}
+.estimate-form label {
+  display: grid;
+  gap: 6px;
+}
+.estimate-conflict {
+  padding: 12px;
+  background: var(--ui-muted);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.estimate-clear {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+
+.project-time {
+  container: time-report / inline-size;
+  color: var(--shell-text);
+  min-width: 0;
+  padding: 14px 0;
+}
+.report-shortcuts,
+.report-presets,
+.report-row-modes,
+.report-pages,
+.report-group-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.report-presets,
+.report-row-modes {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--shell-soft);
+}
+.polka-shell :is(.report-presets, .report-row-modes) [data-slot="button"] {
+  min-height: 30px;
+  padding: 4px 10px;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.polka-shell .project-time [aria-pressed="true"]:is(.report-mine, .report-author button) {
+  color: var(--shell-blue);
+  background: var(--shell-soft);
+}
+.polka-shell :is(.report-presets, .report-row-modes) [aria-pressed="true"] {
+  color: var(--shell-text);
+  background: var(--shell-panel);
+  box-shadow: inset 0 0 0 1px var(--shell-line);
+  font-weight: 550;
+}
+.polka-shell .report-shortcuts .report-toggle {
+  display: none;
+}
+.report-applied {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.report-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 170px)) minmax(145px, 194px) minmax(140px, 195px) auto;
+  gap: 10px;
+  align-items: end;
+  justify-content: start;
+  margin: 14px 0 18px;
+}
+.report-filters > label,
+.report-filters .task-property-picker {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.report-filters label,
+.report-filters .task-property-picker .task-property-label {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--shell-muted);
+  font-weight: 500;
+}
+.polka-shell .report-filters > label > :is(select, input),
+.polka-shell .report-filters .task-date-input {
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--shell-control);
+  border-radius: 8px;
+  background-color: var(--shell-panel);
+  color: var(--shell-text);
+  font-weight: 400;
+  font-size: 13px;
+}
+.polka-shell .report-filters > label > :is(select, input) {
+  padding-inline-start: 10px;
+}
+.polka-shell .report-filters .task-date-input input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+}
+.polka-shell .report-filters > button {
+  min-height: 38px;
+  padding-inline: 18px;
+}
+.report-invalid {
+  color: var(--shell-danger);
+}
+.report-window {
+  border-inline-start: 3px solid var(--shell-warning);
+  background: var(--shell-soft);
+  padding: 7px 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--shell-line);
+  border-radius: 12px;
+  background: var(--shell-panel);
+  font-variant-numeric: tabular-nums;
+}
+.report-summary > :is(div, button) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  text-align: left;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  padding: 16px 18px;
+  overflow-wrap: anywhere;
+}
+.report-summary > :not(:first-child) {
+  border-inline-start: 1px solid var(--shell-line);
+}
+.report-summary strong {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(20px, 2.1vw, 25px);
+}
+.report-summary :is(span, small) {
+  color: var(--shell-muted);
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.report-summary .report-fact strong {
+  color: var(--shell-blue);
+}
+.report-missing svg {
+  display: inline;
+  vertical-align: -3px;
+  margin-left: 4px;
+}
+.report-summary .report-missing {
+  border-radius: 0 12px 12px 0;
+  cursor: pointer;
+}
+.report-summary .report-missing:is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--shell-blue) 6%, var(--shell-panel));
+}
+.report-summary .report-missing > small {
+  color: var(--shell-blue);
+}
+.report-groups {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 2fr) minmax(275px, 1fr);
+  margin-top: 22px;
+}
+.report-groups > section {
+  min-width: 0;
+}
+.report-group-header {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.report-groups h3 {
+  margin: 0;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.report-groups h3 small {
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.report-scroll {
+  border: 1px solid var(--shell-line);
+  background: var(--shell-panel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.project-time table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+}
+.project-time th {
+  font-size: 12px;
+  background: var(--shell-soft);
+  color: var(--shell-muted);
+  font-weight: 500;
+}
+.project-time th:first-child {
+  width: 55%;
+}
+.project-time :is(th, td) {
+  padding: 9px 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.project-time tbody tr + tr {
+  border-top: 1px solid var(--shell-line);
+}
+.project-time tbody tr:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--shell-blue) 5%, var(--shell-panel));
+}
+.project-time :is(th, td):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.polka-shell .project-time td button {
+  display: block;
+  text-align: left;
+  height: auto;
+  white-space: normal;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  width: 100%;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.polka-shell .project-time td button:hover {
+  background: none;
+  color: var(--shell-blue);
+}
+.project-time td button span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.report-not-set {
+  color: var(--shell-muted);
+}
+.report-author {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.report-author .person-avatar {
+  height: 30px;
+  width: 30px;
+  font-size: 11px;
+}
+.report-author .person-link {
+  gap: 8px;
+  font-weight: 500;
+}
+.report-author button {
+  color: var(--shell-muted);
+}
+.report-duration {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.report-share {
+  grid-column: 1/-1;
+  background: var(--shell-soft);
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.report-share div {
+  height: 100%;
+  background: var(--shell-blue);
+  border-radius: inherit;
+}
+.report-pages {
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+.report-details {
+  margin-top: 20px;
+  font-size: 13px;
+}
+.report-details summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: var(--shell-soft);
+  font-weight: 500;
+}
+.report-details[open] summary {
+  margin-bottom: 8px;
+}
+.report-details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--shell-line);
+  overflow-wrap: anywhere;
+}
+.report-details button {
+  height: auto;
+  white-space: normal;
+  padding: 0;
+  text-align: left;
+  justify-content: flex-start;
+}
+.report-details small {
+  color: var(--shell-muted);
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.report-empty {
+  margin: 12px 0;
+  color: var(--shell-muted);
+  font-size: 13px;
+}
+@container time-report (max-width:920px) {
+  .report-groups {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .report-author {
+    padding: 7px 0;
+  }
+}
+@container time-report (max-width:780px) {
+  .report-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .report-filters > button {
+    grid-column: 1/-1;
+  }
+  .report-summary > :is(div, button) {
+    padding: 13px;
+  }
+}
+@container time-report (max-width:580px) {
+  .report-shortcuts {
+    gap: 6px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+  .report-shortcuts .report-presets {
+    grid-column: 1 / -1;
+  }
+  .polka-shell .report-shortcuts .report-toggle {
+    display: inline-flex;
+    min-height: 42px;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .polka-shell .report-shortcuts .report-toggle[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .polka-shell .report-shortcuts .report-mine {
+    padding-inline: 5px;
+    min-height: 42px;
+  }
+  .report-filters:not([data-expanded]) {
+    display: none;
+  }
+  .report-filters:not([data-expanded]) ~ .report-applied {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    color: var(--shell-muted);
+    font-size: 12px;
+    margin: 10px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .report-presets,
+  .report-row-modes {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    width: 100%;
+  }
+  .polka-shell :is(.report-presets, .report-row-modes) [data-slot="button"] {
+    white-space: normal;
+    line-height: 1.25;
+    min-height: 40px;
+    height: auto;
+    padding: 5px 3px;
+    min-width: 0;
+  }
+  .report-filters {
+    margin: 10px 0 14px;
+    gap: 7px;
+  }
+  .polka-shell .report-filters > label > :is(select, input),
+  .polka-shell .report-filters .task-date-input,
+  .polka-shell .report-filters > button {
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .polka-shell .report-filters .task-date-input input {
+    padding-left: 6px;
+    font-size: 14px;
+  }
+  .polka-shell .report-filters > label > input {
+    padding-inline: 6px;
+  }
+  .report-filters .task-date-input button {
+    min-width: 29px;
+    width: 29px;
+  }
+  .report-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-summary > div.report-fact {
+    grid-column: 1/-1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    border-bottom: 1px solid var(--shell-line);
+  }
+  .report-fact span {
+    width: 100%;
+  }
+  .report-summary > div:nth-child(2) {
+    border-inline-start: 0;
+  }
+  .report-summary .report-missing {
+    border-radius: 0 0 12px 0;
+  }
+  .report-summary > :is(div, button) {
+    padding: 11px;
+  }
+  .report-summary :is(span, small) {
+    font-size: 11px;
+  }
+  .report-summary strong {
+    font-size: 18px;
+  }
+  .report-fact strong {
+    font-size: 21px;
+  }
+  .report-groups {
+    margin-top: 14px;
+  }
+  .project-time :is(th, td) {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .project-time th:first-child {
+    width: 48%;
+  }
+  .project-time td:not(:first-child) {
+    padding-inline-start: 3px;
+    text-wrap: balance;
+  }
+  .report-details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

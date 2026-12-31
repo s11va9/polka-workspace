@@ -1,0 +1,22 @@
+[Unit]
+Description=Publish a verified encrypted POLKA cold snapshot
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=polka-backup
+SupplementaryGroups=docker
+UMask=0077
+WorkingDirectory=/opt/polka
+EnvironmentFile=/etc/polka/offsite.env
+ExecStart=/usr/bin/python3 -B scripts/backup/offsite.py scheduled polka --allow-live-stop --window-utc ${POLKA_WINDOW_UTC} --max-age-minutes ${POLKA_MAX_AGE} --destination ${POLKA_STORE} --recipient ${POLKA_RECIPIENT} --signing-key ${POLKA_SIGNING_KEY}
+Nice=15
+IOSchedulingClass=idle
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=full
+TimeoutStartSec=infinity
+TimeoutStopSec=10min
+KillMode=mixed

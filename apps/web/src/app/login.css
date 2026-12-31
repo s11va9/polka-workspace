@@ -1,0 +1,672 @@
+.polka-auth-page {
+  min-height: 100%;
+  background: #f7f4eb;
+  font:
+    16px/1.5 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.polka-auth-page body {
+  margin: 0;
+}
+.polka-auth-page *,
+.polka-auth-page *::before,
+.polka-auth-page *::after {
+  box-sizing: border-box;
+}
+.polka-auth-page button,
+.polka-auth-page input {
+  font: inherit;
+}
+.polka-auth-page button {
+  cursor: pointer;
+}
+.polka-auth-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.polka-login.login-shell {
+  --login-ink: #312e27;
+  --login-paper: #f7f4eb;
+  --login-muted: #655f54;
+  --login-accent: #71462f;
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  padding: clamp(22px, 4.2vw, 72px);
+  background: var(--login-paper);
+  color: var(--login-ink);
+  color-scheme: light;
+}
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6.4vw, 108px);
+  width: min(100%, 1450px);
+  margin: auto;
+}
+.login-brand {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  letter-spacing: -0.06em;
+}
+.login-copy {
+  grid-area: 2 / 1;
+  align-self: center;
+  padding-block: 44px 80px;
+}
+.login-copy h1 {
+  max-width: 8.7em;
+  margin: 0 0 24px;
+  color: #322e26;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(53px, 5.8vw, 96px);
+  line-height: 0.99;
+  letter-spacing: -0.067em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.login-copy h1 em {
+  display: block;
+  color: var(--login-accent);
+  font-weight: inherit;
+}
+:lang(zh) .login-copy h1 {
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+:lang(zh) .login-copy h1 em {
+  font-style: normal;
+}
+:lang(zh) .login-brand {
+  letter-spacing: 0.02em;
+}
+.login-description {
+  max-width: 34ch;
+  text-wrap: balance;
+  margin: 0 0 32px;
+  color: var(--login-muted);
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.55;
+}
+.login-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  max-width: 368px;
+}
+.login-form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.login-form label:not(:first-child) {
+  margin-top: 6px;
+}
+.login-form > input,
+.login-password {
+  min-height: 45px;
+  border: 1px solid #aa9b83;
+  border-radius: 5px;
+  color: var(--login-ink);
+  background: #fffaf0;
+}
+.login-form > input,
+.login-password > input {
+  padding: 9px 12px;
+}
+.login-password {
+  display: flex;
+}
+.login-password > input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+}
+.polka-login .login-password:focus-within {
+  outline: 2px solid #71462f;
+  outline-offset: 2px;
+}
+.polka-login .login-password > input:focus-visible {
+  outline: none;
+}
+.login-password button {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  color: var(--login-muted);
+  background: transparent;
+}
+.login-password button:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+.login-password button:hover,
+.login-password button[aria-pressed="true"] {
+  background: #eaddc8;
+}
+.login-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 10px;
+}
+.login-form-actions a,
+.login-providers a {
+  color: var(--login-accent);
+  font-size: 13px;
+}
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.polka-login .login-sign-in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 50px;
+  padding: 0 23px;
+  border: 1px solid #342b20;
+  border-radius: 5px;
+  background: #3e3529;
+  color: #fffbf2;
+  font-size: 15px;
+  font-weight: 640;
+  box-shadow: 0 2px 0 #262116;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.polka-login .login-sign-in:hover {
+  background: #584934;
+  transform: translateY(-1px);
+}
+.polka-login .login-sign-in:active {
+  transform: translateY(1px);
+}
+.polka-login .login-sign-in:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.login-error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #992f26;
+  max-width: 34em;
+  margin: 4px 0 0;
+}
+.login-demo-host {
+  grid-area: 1 / 2 / span 2;
+  min-width: 0;
+  align-self: center;
+}
+.login-demo-host:empty {
+  aspect-ratio: 1.12;
+  border-radius: 13px;
+  background: #adab83 url("./login-desk.webp") center 48% / cover;
+}
+.login-desk {
+  isolation: isolate;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.12;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #adab83 url("./login-desk.webp") center 48% / cover;
+  box-shadow: inset 0 0 0 1px #29231722;
+}
+.filing-heading {
+  position: absolute;
+  left: 5.5%;
+  top: 6%;
+  color: #25271c;
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  background: #f9efd0e8;
+  border-radius: 1px;
+  box-shadow: 1px 3px 4px #3e362930;
+  transform: rotate(-2.2deg);
+}
+.filing-heading span:first-child {
+  font:
+    600 clamp(12px, 2.4cqw, 18px)/1.2 Georgia,
+    serif;
+}
+.filing-heading span:last-child {
+  font:
+    500 clamp(10px, 1.6cqw, 12px)/1.3 ui-monospace,
+    monospace;
+}
+.filing-position {
+  position: absolute;
+  left: 20%;
+  top: 26%;
+  width: 60%;
+  height: 43%;
+  perspective: 1000px;
+}
+.filing-under,
+.filing-under::before,
+.filing-handle,
+.filing-page,
+.filing-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+}
+.filing-under,
+.filing-under::before {
+  background: #ded2b4;
+  box-shadow:
+    0 1px 0 #a28b61,
+    2px 5px 5px #362c192e;
+  transform: rotate(4.4deg) translate(2%, 1%);
+}
+.filing-under::before {
+  content: "";
+  background: #ece1c5;
+  transform: rotate(-6.5deg) translate(-2%, 1%);
+}
+.filing-handle {
+  z-index: 2;
+  transform: rotate(-3deg);
+  transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.28, 1.04);
+}
+.filing-handle[data-dragging="true"] {
+  z-index: 5;
+  transition: none;
+}
+.filing-page {
+  transform-style: preserve-3d;
+  transition: transform 0.46s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.filing-page[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.filing-face {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 5.5% 7%;
+  text-align: left;
+  border: 1px solid #f9f2df;
+  color: #2e3027;
+  background: linear-gradient(110deg, #fff9e9, #f7eed8 80%, #e9dec1);
+  box-shadow:
+    0 1px 0 #a58f68,
+    1px 4px 4px #3828193b,
+    8px 13px 16px -5px #33281559;
+}
+.filing-front {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.filing-front:active,
+.filing-handle[data-dragging] .filing-front {
+  cursor: grabbing;
+}
+@media (hover: hover) {
+  .filing-handle:not([data-dragging]):has(.filing-front:hover) {
+    transform: rotate(-1.5deg) translateY(-3px);
+  }
+}
+.filing-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 3%;
+  border-bottom: 1px solid #bfab85;
+  color: #735239;
+  font:
+    650 clamp(10px, 1.8cqw, 15px)/1.12 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+}
+.filing-meta svg {
+  opacity: 0.65;
+}
+.filing-card-title {
+  display: block;
+  max-width: 14ch;
+  margin-top: 5.5%;
+  font:
+    600 clamp(22px, 4.8cqw, 43px)/1.04 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+}
+.filing-card-note {
+  display: block;
+  margin-top: 3%;
+  color: #615a49;
+  font-size: clamp(10px, 1.93cqw, 15px);
+  line-height: 1.25;
+}
+.filing-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 3%;
+  border-top: 1px solid #d0bfa2;
+  color: #665844;
+  font-size: clamp(10px, 1.7cqw, 13px);
+  line-height: 1.2;
+}
+.filing-card-bottom span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, monospace;
+}
+.filing-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  gap: 4%;
+}
+.filing-back strong {
+  font:
+    600 clamp(21px, 4.1cqw, 33px)/1.15 Georgia,
+    serif;
+}
+.filing-back label {
+  min-height: 23px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3e3a30;
+  font-size: clamp(12px, 2cqw, 16px);
+  cursor: pointer;
+}
+.filing-back input {
+  accent-color: #5a6b45;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.polka-login .filing-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: #69583c;
+  font-size: clamp(11px, 1.8cqw, 14px);
+}
+.filing-bins {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  right: 6%;
+  bottom: 7%;
+  height: 16%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5%;
+}
+.filing-bin {
+  --folder-edge: #ac854c;
+  --folder-top: #e2be87;
+  --folder-front: #d8af72;
+  --folder-text: #403224;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  min-width: 0;
+  border: 0;
+  padding: 10% 4% 0;
+  border-radius: 3px 4px 6px 6px;
+  background: var(--folder-edge);
+  color: var(--folder-text);
+  box-shadow:
+    inset 0 2px 1px #ffefcb88,
+    1px 3px 2px #33251935,
+    4px 8px 9px -3px #30220c59;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.filing-clay {
+  --folder-edge: #a9694b;
+  --folder-top: #dca17d;
+  --folder-front: #ce906c;
+  --folder-text: #452b20;
+  transform: rotate(0.9deg);
+}
+.filing-sage {
+  --folder-edge: #687b62;
+  --folder-top: #abc09d;
+  --folder-front: #9db28f;
+  --folder-text: #293b2d;
+  transform: rotate(-1.4deg);
+}
+.filing-sand {
+  transform: rotate(-1deg);
+}
+.filing-bin-tab {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: -12%;
+  width: 48%;
+  height: 29%;
+  border-radius: 5px 8px 0 0;
+  border-top: 1px solid #ffefc8a1;
+  background: var(--folder-edge);
+}
+.filing-bin::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 6%;
+  height: 26%;
+  z-index: -1;
+  background: #eee5cc;
+  border-top: 2px solid #f8eedb;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 -2px 0 #76694766;
+}
+.filing-bin::after {
+  content: "";
+  position: absolute;
+  inset: 14% 0 0;
+  z-index: -1;
+  background: linear-gradient(175deg, var(--folder-top), var(--folder-front) 72%);
+  border-top: 1px solid #fff1cbba;
+  border-bottom: 1px solid var(--folder-edge);
+  border-radius: 3px 3px 6px 6px;
+}
+.filing-bin:not([aria-disabled="true"]):hover,
+.filing-bin[data-target="true"] {
+  transform: translateY(-5px) rotate(0);
+  box-shadow: 2px 9px 12px -3px #2b230a6b;
+}
+.filing-bin-label {
+  font-size: clamp(12px, 2.5cqw, 19px);
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+}
+.filing-bin-count {
+  color: inherit;
+  border: 1px solid #473b262e;
+  min-width: 1.45em;
+  border-radius: 2px;
+  padding: 1px 2px;
+  font:
+    500 clamp(10px, 1.75cqw, 13px)/1.1 ui-monospace,
+    monospace;
+}
+.filing-finished {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  transform: rotate(-2deg);
+  color: #334c37;
+  background: #eee9d9;
+  border: 1px solid #f3eedf;
+  box-shadow:
+    1px 2px 0 #aa9670,
+    3px 7px 12px #37291636;
+}
+.filing-finished strong {
+  font:
+    600 clamp(22px, 4.2cqw, 38px)/1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.polka-login .filing-finished button,
+.polka-login .filing-caption button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.filing-caption {
+  min-height: 44px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--login-muted);
+  padding-block: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.polka-login button:focus-visible,
+.polka-login input:focus-visible {
+  outline: 3px solid #4a4227;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .polka-login.login-shell {
+    padding: 22px clamp(18px, 5vw, 40px);
+  }
+  .login-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    width: min(100%, 570px);
+  }
+  .login-brand {
+    grid-area: auto;
+  }
+  .login-brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .login-copy {
+    grid-area: auto;
+    padding: clamp(28px, 6vw, 42px) 0 28px;
+  }
+  .login-copy h1 {
+    font-size: clamp(45px, 8.3vw, 61px);
+    max-width: none;
+    margin-bottom: 12px;
+  }
+  .login-copy h1 em {
+    display: inline;
+  }
+  .login-description {
+    margin-bottom: 20px;
+    max-width: 37ch;
+  }
+  .login-demo-host {
+    grid-area: auto;
+  }
+  .login-desk {
+    aspect-ratio: 1.12;
+  }
+}
+@media (max-width: 460px) {
+  .filing-position {
+    left: 13%;
+    width: 74%;
+    top: 25%;
+    height: 47%;
+  }
+  .filing-bins {
+    left: 4%;
+    right: 4%;
+    gap: 2%;
+    bottom: 5%;
+    height: 17%;
+  }
+  .filing-card-title {
+    margin-top: 4%;
+  }
+  .filing-caption {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+  .filing-caption span {
+    padding-block: 5px;
+  }
+  .filing-heading {
+    padding: 5px 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filing-page:not([data-flipped="true"]) .filing-front {
+    animation: filing-arrive 0.42s ease-out;
+  }
+  @keyframes filing-arrive {
+    from {
+      translate: 3px 7px;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polka-login *,
+  .polka-login *::before,
+  .polka-login *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

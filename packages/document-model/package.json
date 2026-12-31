@@ -1,0 +1,19 @@
+{
+  "name": "@polka/document-model",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@tiptap/core": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/starter-kit": "catalog:",
+    "@tiptap/extension-list": "catalog:",
+    "@tiptap/extension-table": "catalog:",
+    "@tiptap/extension-details": "catalog:",
+    "@tiptap/extension-link": "catalog:",
+    "@tiptap/y-tiptap": "catalog:",
+    "yjs": "catalog:",
+    "@tiptap/extension-unique-id": "catalog:"
+  }
+}

@@ -1,0 +1,27 @@
+name: Workflow idea
+description: Suggest a change to the way your team works
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a fictional team. Leave out real names, company details, private URLs and screenshots of actual work.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      placeholder: I want to find tasks with a deadline this week and no assignee.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+{
+  "name": "@polka/worker",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polka/db": "workspace:*",
+    "@polka/contracts": "workspace:*",
+    "pg-boss": "catalog:",
+    "@opentelemetry/api": "catalog:",
+    "nodemailer": "catalog:",
+    "@polka/identity-port": "workspace:*",
+    "@polka/file-storage": "workspace:*",
+    "@polka/notification-delivery": "workspace:*",
+    "@polka/task-source": "workspace:*",
+    "@polka/document-storage": "workspace:*",
+    "@polka/kernel": "workspace:*",
+    "@polka/automation-runtime": "workspace:*",
+    "@polka/export-runtime": "workspace:*"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  api:
+    command: [pnpm, dev:api]
+    user: "${POLKA_DEV_UID:-1000}:${POLKA_DEV_GID:-1000}" # Match the host user for bind mounts on system Docker.
+    volumes: [../../:/workspace]
+  worker:
+    command: [pnpm, dev:worker]
+    user: "${POLKA_DEV_UID:-1000}:${POLKA_DEV_GID:-1000}" # Match the host user for bind mounts on system Docker.
+    volumes: [../../:/workspace]
+  collab:
+    command: [pnpm, dev:collab]
+    user: "${POLKA_DEV_UID:-1000}:${POLKA_DEV_GID:-1000}" # Match the host user for bind mounts on system Docker.
+    volumes: [../../:/workspace]
+  web:
+    command: [pnpm, dev:web, --port, "4173"]
+    user: "${POLKA_DEV_UID:-1000}:${POLKA_DEV_GID:-1000}" # Match the host user for bind mounts on system Docker.
+    volumes: [../../:/workspace]

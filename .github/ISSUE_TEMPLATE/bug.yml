@@ -1,0 +1,50 @@
+name: Bug report
+description: Show what went wrong using the built-in demo
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use invented data. For security issues, follow SECURITY.md and report privately.
+  - type: input
+    id: version
+    attributes:
+      label: Polka release
+      placeholder: v0.1.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Installation
+      options:
+        - Local demo
+        - Single server
+        - Other or unknown
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device type
+      placeholder: Firefox on desktop
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using sample data
+      description: Include the view you opened and the action you took.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed identifying details, credentials, private addresses and real work data.
+          required: true

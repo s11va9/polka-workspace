@@ -1,0 +1,29 @@
+.board-number-totals {
+  min-height: 24px;
+  box-sizing: border-box;
+  line-height: 16px;
+  font-size: 11px;
+  color: var(--shell-muted);
+  padding: 4px 5px;
+  margin: 1px 0;
+}
+.board-number-totals span {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.board-number-totals strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.board-number-totals > div {
+  display: grid;
+  gap: 3px;
+  padding-top: 4px;
+}
+.board-number-totals summary {
+  cursor: pointer;
+}

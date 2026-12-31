@@ -1,0 +1,30 @@
+@import url("../../../packages/ui/src/tokens.css");
+
+.polka-shell.workspace-load-error {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--shell-bg);
+  color: var(--shell-text);
+}
+.workspace-load-error > div {
+  max-width: 24rem;
+}
+.workspace-load-error h1 {
+  margin: 18px 0 8px;
+  color: inherit;
+  font-size: 24px;
+}
+.workspace-load-error p {
+  margin: 0 0 20px;
+}
+.workspace-load-error button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--shell-accent);
+  color: var(--shell-on-accent);
+  cursor: pointer;
+}

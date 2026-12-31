@@ -1,0 +1,58 @@
+.task-attachments h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.task-attachments ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+.task-attachments li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--shell-line);
+}
+.attachment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.attachment-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.attachment-info span,
+.attachment-hint {
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+.attachment-info .attachment-error,
+.attachment-error {
+  color: #b63d38;
+}
+.attachment-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.attachment-actions svg {
+  flex-shrink: 0;
+}
+
+.attachment-confirm {
+  flex: 1 0 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+}
+.attachment-confirm p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}

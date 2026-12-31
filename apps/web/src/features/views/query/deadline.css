@@ -1,0 +1,97 @@
+.query-deadline {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.polka-shell .query-deadline-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid var(--shell-line);
+  border-radius: 7px;
+  background: var(--shell-panel);
+  color: var(--shell-text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.query-deadline-trigger > svg {
+  flex: none;
+  color: var(--shell-muted);
+}
+.query-deadline-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.query-deadline-trigger time {
+  font-variant-numeric: tabular-nums;
+}
+.polka-shell .query-deadline-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--shell-soft);
+}
+.polka-shell .query-deadline-trigger[data-active="true"] {
+  border-color: color-mix(in srgb, var(--shell-accent) 50%, var(--shell-line));
+  color: var(--shell-accent-ink);
+}
+.query-deadline-trigger[data-active="true"] > svg:first-child {
+  color: currentColor;
+}
+.query-deadline-positioner {
+  z-index: 65;
+  max-width: calc(100vw - 16px);
+}
+.query-deadline-popup {
+  position: relative;
+  box-sizing: border-box;
+  width: min(296px, calc(100vw - 16px), var(--available-width));
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  outline: 0;
+  border: 1px solid var(--shell-line);
+  border-radius: var(--ui-menu-radius, 9px);
+  background: var(--shell-raised, var(--shell-panel));
+  color: var(--shell-text);
+  box-shadow: var(--ui-menu-shadow);
+}
+.query-deadline-popup .task-property-label {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding-right: 80px;
+  color: var(--shell-text);
+}
+.query-deadline-popup .task-date-calendar {
+  width: 100%;
+}
+.polka-shell .query-deadline-clear {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  padding: 3px 5px;
+  min-height: 26px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--shell-blue);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.polka-shell .query-deadline-clear:hover {
+  background: var(--shell-soft);
+}
+@media (pointer: coarse) {
+  .polka-shell .query-deadline-trigger {
+    min-height: 40px;
+  }
+}

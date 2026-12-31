@@ -1,0 +1,162 @@
+.polka-search.shell-command {
+  width: min(680px, calc(100vw - 24px));
+  max-width: 680px;
+  gap: 12px;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.polka-search-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.polka-search-input input {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+}
+.polka-search-types {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.polka-search-types button {
+  min-height: 36px;
+}
+.polka-search-results {
+  overflow: auto;
+  min-height: 0;
+  max-height: min(420px, 55dvh);
+  border-block: 1px solid var(--shell-line, #dbe2e9);
+}
+.polka-search-result {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-height: 64px;
+}
+.polka-search-result[aria-selected="true"],
+.polka-search-result:hover {
+  background: var(--shell-soft, #eef3f8);
+}
+.polka-search-result:focus-visible {
+  outline: 2px solid var(--ui-ring, #628ab4);
+  outline-offset: -2px;
+}
+.polka-search-icon {
+  padding-top: 2px;
+  opacity: 0.65;
+  flex: 0 0 18px;
+}
+.polka-search-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.polka-search-copy strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.polka-search-copy small {
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+.polka-search-snippet {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.polka-search-status p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+.polka-search-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.polka-search-footer > span {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--shell-muted);
+}
+.polka-search-footer > div {
+  display: flex;
+}
+@media (max-width: 600px) {
+  .polka-search.shell-command {
+    padding: 16px;
+  }
+  .polka-search-types button {
+    min-height: 44px;
+  }
+  .polka-search-footer > span {
+    display: none;
+  }
+  .polka-search-footer {
+    justify-content: flex-end;
+  }
+}
+
+.polka-search [data-slot="dialog-header"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 28px;
+}
+.polka-search [data-slot="dialog-title"] {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.polka-search [data-slot="dialog-description"] {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--shell-muted);
+}
+.polka-search-types button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+}
+.polka-search-types button[aria-pressed="true"] {
+  background: var(--shell-soft, #eef3f8);
+  border-color: var(--shell-line, #d9e3ee);
+  font-weight: 600;
+}
+.polka-search-types button:hover {
+  background: var(--shell-soft, #eef3f8);
+}
+.polka-search [data-slot="dialog-close"] {
+  background: transparent;
+  color: inherit;
+  min-width: 36px;
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  .polka-search [data-slot="dialog-close"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
