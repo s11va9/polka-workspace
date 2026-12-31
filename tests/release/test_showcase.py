@@ -147,7 +147,12 @@ class PublicPackage(unittest.TestCase):
         labels = {"en": ("Stars", "Downloads"), "ru": ("Звёзды", "Скачивания"), "zh-CN": ("星标", "下载量")}
         for readme, (language, _) in READMES.items():
             with self.subTest(readme=readme):
-                page = Page((ROOT / readme).read_text(encoding="utf-8"))
+                content = (ROOT / readme).read_text(encoding="utf-8")
+                page = Page(content)
+                rows = re.findall(r'<p align="center">(.*?)</p>', content, re.S)
+                counters = [Page(row).images for row in rows if "img.shields.io/" in row]
+                self.assertEqual(len(counters), 1)
+                self.assertEqual(len(counters[0]), 2)
                 links = [url for url in page.links if url.endswith("/stargazers")]
                 self.assertEqual(len(links), 1)
                 repo = urlsplit(links[0]).path.removesuffix("/stargazers")
@@ -159,6 +164,7 @@ class PublicPackage(unittest.TestCase):
                 self.assertEqual(badges[1].path, "/badge/dynamic/xml")
                 for badge, label in zip(badges, labels[language]):
                     self.assertEqual(parse_qs(badge.query)["label"], [label])
+                    self.assertEqual(parse_qs(badge.query)["style"], ["for-the-badge"])
                 query = parse_qs(badges[1].query)
                 # Count the source archive only, never its checksum. There are no public downloads
                 # while the first release is a draft. Other errors should remain visible.

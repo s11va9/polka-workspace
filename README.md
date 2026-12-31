@@ -15,12 +15,15 @@
   <a href="#demo"><img src="docs/brand/compose.svg" height="28" alt="Docker Compose"></a>
   <a href="#tour"><img src="docs/brand/interface.svg" height="28" alt="English, Russian and Simplified Chinese"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" height="28" alt="Internal use license"></a>
-  <a href="https://github.com/s11va9/polka-workspace/stargazers"><img src="https://img.shields.io/github/stars/s11va9/polka-workspace?style=flat&amp;logo=github&amp;logoColor=fffaf0&amp;label=Stars&amp;labelColor=263e42&amp;color=95601b" height="28" alt="Stars · GitHub"></a>
-  <a href="https://github.com/s11va9/polka-workspace/releases"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fdownloads%2Fs11va9%2Fpolka-workspace%2Fpolka-source.tar.gz.svg%3FdisplayAssetName%3Dfalse%26label%3Dx&amp;query=concat(substring(%270%27%2C1%2Cnumber(/*/%40aria-label%3D%27x%3A%20no%20releases%20found%27))%2Csubstring-after(/*%5Bnot(%40aria-label%3D%27x%3A%20no%20releases%20found%27)%5D/%40aria-label%2C%27x%3A%20%27))&amp;label=Downloads&amp;labelColor=263e42&amp;color=187758&amp;style=flat" height="28" alt="Downloads · polka-source.tar.gz"></a>
 </p>
 
 <p align="center">
-  <a href="#demo"><strong>Run the demo</strong></a> &nbsp;·&nbsp; <a href="docs/guides/pulse.md">Screenshots</a> &nbsp;·&nbsp; <a href="docs/guides/server.md">Deploy for your team</a> &nbsp;·&nbsp; <a href="docs/guides/index.md">Documentation</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Release notes</a>
+  <a href="https://github.com/s11va9/polka-workspace/stargazers"><img src="https://img.shields.io/github/stars/s11va9/polka-workspace?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZD0ibTEyIDIgMy4xIDYuNCA3IDEtNS4xIDUgMS4yIDctNi4yLTMuMy02LjIgMy4zIDEuMi03LTUuMS01IDctMVoiIGZpbGw9IiNmZmRhODYiLz48L3N2Zz4%3D&amp;label=Stars&amp;labelColor=25383d&amp;color=83591f" height="28" alt="Stars · GitHub"></a>
+  <a href="https://github.com/s11va9/polka-workspace/releases"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fdownloads%2Fs11va9%2Fpolka-workspace%2Fpolka-source.tar.gz.svg%3FdisplayAssetName%3Dfalse%26label%3Dx&amp;query=concat%28substring%28%270%27%2C1%2Cnumber%28%2F%2A%2F%40aria-label%3D%27x%3A+no+releases+found%27%29%29%2Csubstring-after%28%2F%2A%5Bnot%28%40aria-label%3D%27x%3A+no+releases+found%27%29%5D%2F%40aria-label%2C%27x%3A+%27%29%29&amp;label=Downloads&amp;labelColor=25383d&amp;color=176353&amp;style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZD0iTTEyIDN2MTJtLTUtNSA1IDUgNS01TTQgMTZ2NGgxNnYtNCIgc3Ryb2tlPSIjOWZlNmM4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4zIiBmaWxsPSJub25lIi8%2BPC9zdmc%2B" height="28" alt="Downloads · polka-source.tar.gz"></a>
+</p>
+
+<p align="center">
+  <a href="#demo"><strong>Run&nbsp;the&nbsp;demo</strong></a> &nbsp;&nbsp; <a href="docs/guides/pulse.md">Screenshots</a> &nbsp;&nbsp; <a href="docs/guides/server.md">Deploy</a> &nbsp;&nbsp; <a href="docs/guides/index.md">Documentation</a> &nbsp;&nbsp; <a href="CHANGELOG.md">Release&nbsp;notes</a>
 </p>
 
 > **Beta 1 · For internal pilots**  
