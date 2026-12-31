@@ -2,7 +2,7 @@
 
 [English](index.md) · [Русский](index.ru.md) · **简体中文** · [返回波尔卡](../../README.zh-CN.md)
 
-**系统概览** · [服务器部署](server.zh-CN.md) · [Active Directory](directory.zh-CN.md) · [日常运维](operations.zh-CN.md) · [备份与恢复](recovery.zh-CN.md)
+**系统概览** · [服务器部署](server.zh-CN.md) · [Active Directory](directory.zh-CN.md) · [日常运维](operations.zh-CN.md) · [备份与恢复](recovery.zh-CN.md) · [界面截图](pulse.zh-CN.md)
 
 波尔卡将项目、任务和共享文档集中在你自己的服务器上。每套系统服务于一个组织。建议先用一个小项目试运行此测试版，并明确账号管理、邮件投递和数据恢复的负责人。
 

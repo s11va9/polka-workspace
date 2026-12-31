@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#demo"><strong>Run the demo</strong></a> &nbsp;·&nbsp; <a href="docs/guides/server.md">Deploy for your team</a> &nbsp;·&nbsp; <a href="docs/guides/index.md">Documentation</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Release notes</a>
+  <a href="#demo"><strong>Run the demo</strong></a> &nbsp;·&nbsp; <a href="docs/guides/pulse.md">Screenshots</a> &nbsp;·&nbsp; <a href="docs/guides/server.md">Deploy for your team</a> &nbsp;·&nbsp; <a href="docs/guides/index.md">Documentation</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Release notes</a>
 </p>
 
 > **Beta 1 · For internal pilots**  

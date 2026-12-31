@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#demo"><strong>运行演示</strong></a> &nbsp;·&nbsp; <a href="docs/guides/server.zh-CN.md">为团队部署</a> &nbsp;·&nbsp; <a href="docs/guides/index.zh-CN.md">使用文档</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">版本说明</a>
+  <a href="#demo"><strong>运行演示</strong></a> &nbsp;·&nbsp; <a href="docs/guides/pulse.zh-CN.md">界面截图</a> &nbsp;·&nbsp; <a href="docs/guides/server.zh-CN.md">为团队部署</a> &nbsp;·&nbsp; <a href="docs/guides/index.zh-CN.md">使用文档</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">版本说明</a>
 </p>
 
 > **Beta 1 · 适合企业内部试用**  

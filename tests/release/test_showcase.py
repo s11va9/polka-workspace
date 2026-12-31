@@ -99,6 +99,30 @@ class PublicPackage(unittest.TestCase):
                 self.assertNotIn(b"http://ns.adobe.com/xap/", data)
                 self.assertEqual(data[data.index(b"\xff\xc0") + 5:][:4], b"\x02\x80\x05\x00")
 
+    def test_screenshot_tours(self):
+        names = {path for path in MANIFEST if path.startswith("docs/screenshots/")}
+        self.assertEqual(len(names), 8)
+        for name in names:
+            data = (ROOT / name).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), source.BINARY[name])
+            self.assertLess(len(data), 500_000)
+            self.assertTrue(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"))
+            self.assertNotIn(b"Exif\x00\x00", data)
+            self.assertNotIn(b"http://ns.adobe.com/xap/", data)
+        for readme in READMES:
+            suffix = readme.removeprefix("README")
+            guide = "docs/guides/pulse" + suffix
+            self.assertIn(guide, MANIFEST)
+            self.assertIn(guide, Page((ROOT / readme).read_text(encoding="utf-8")).links)
+            index = (ROOT / ("docs/guides/index" + suffix)).read_text(encoding="utf-8")
+            self.assertIn(f"](pulse{suffix})", index)
+            body = (ROOT / guide).read_text(encoding="utf-8")
+            images = re.findall(r"!\[[^\]]+\]\((\.\./screenshots/[^)]+)\)", body)
+            self.assertEqual({"docs" + path[2:] for path in images}, names)
+            self.assertEqual(len(images), len(names))
+            for other in READMES.keys() - {readme}:
+                self.assertIn("](pulse" + other.removeprefix("README") + ")", body)
+
     def test_local_widgets(self):
         labels = {"en": "Internal use", "ru": "Для внутренних нужд", "zh-CN": "内部使用"}
         for readme, (language, _) in READMES.items():

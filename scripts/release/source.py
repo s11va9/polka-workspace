@@ -17,6 +17,14 @@ BINARY = {
     "docs/brand/polka.en.jpg": "cbb244be54d2b58d6b0310ad439a035059793d76dd942d6926a075fda8c96203",
     "docs/brand/polka.jpg": "4935e427243c4d0337d4129dbd1de46b85ebf80f8fe7add1a3f80b6da510ff39",
     "docs/brand/polka.zh-CN.jpg": "d34ba81deeabb5a43158942464066cc8b82173b86cb1b76a3750fb4480d5d9e5",
+    "docs/screenshots/pulse-board.jpg": "add9000f1933d2d0c07a4cf9606a4dad65e3bac0ea44a4be0488e2c1e3afdab1",
+    "docs/screenshots/pulse-calendar.jpg": "28e19e0755937d6c8e31e1be54a1e6b082e52a113039f4065075e23f4d6ef2f4",
+    "docs/screenshots/pulse-card.jpg": "2d88d68cc71abdf07594883dd9950ab42459547db7bdd0633ef8d1829e3668bd",
+    "docs/screenshots/pulse-discussion-mobile.jpg": "4ad05af9bce87c7401989c236f744e62b091852d5c016eacbad4bc82e6cf3db3",
+    "docs/screenshots/pulse-documents.jpg": "8b8a3cd1744752fffca328aaafeca5748a284ec255b4c67274f41501e8665fac",
+    "docs/screenshots/pulse-gantt.jpg": "8bd3f0c3c337e37b5eec400a103a64ac6702a23ae0d72c9ac46d492a95416822",
+    "docs/screenshots/pulse-list.jpg": "ab6b182fc2783aded0fffcf6c35e5ca95d9cf45dbaacdec60110b014eef92687",
+    "docs/screenshots/pulse-members.jpg": "a1f2c52ce7fc951200b604b276c0f6673d6caf59937bc3c40608c647e4856db2",
 }
 DOTFILES = {
     ".env.example", ".dockerignore", ".gitignore", ".prettierignore", ".prettierrc.json",

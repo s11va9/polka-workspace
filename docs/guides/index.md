@@ -2,7 +2,7 @@
 
 **English** · [Русский](index.ru.md) · [简体中文](index.zh-CN.md) · [Back to Polka](../../README.md)
 
-**System guide** · [Server setup](server.md) · [Active Directory](directory.md) · [Day-to-day operations](operations.md) · [Backup and recovery](recovery.md)
+**System guide** · [Server setup](server.md) · [Active Directory](directory.md) · [Day-to-day operations](operations.md) · [Backup and recovery](recovery.md) · [Screenshots](pulse.md)
 
 Polka is a self-hosted workspace for projects, tasks and shared documents. One installation serves one organization. This beta is intended for a private pilot. Start with a small project and agree who will administer accounts, deliver mail and recover data.
 

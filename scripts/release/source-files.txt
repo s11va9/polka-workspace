@@ -334,6 +334,9 @@ docs/guides/index.zh-CN.md
 docs/guides/operations.md
 docs/guides/operations.ru.md
 docs/guides/operations.zh-CN.md
+docs/guides/pulse.md
+docs/guides/pulse.ru.md
+docs/guides/pulse.zh-CN.md
 docs/guides/recovery.md
 docs/guides/recovery.ru.md
 docs/guides/recovery.zh-CN.md
@@ -347,6 +350,14 @@ docs/runbooks/monitoring.md
 docs/runbooks/outbox.md
 docs/runbooks/server-install.md
 docs/runbooks/source-release.md
+docs/screenshots/pulse-board.jpg
+docs/screenshots/pulse-calendar.jpg
+docs/screenshots/pulse-card.jpg
+docs/screenshots/pulse-discussion-mobile.jpg
+docs/screenshots/pulse-documents.jpg
+docs/screenshots/pulse-gantt.jpg
+docs/screenshots/pulse-list.jpg
+docs/screenshots/pulse-members.jpg
 eslint.config.mjs
 infra/clamav/health.sh
 infra/compose/compose.check.yml

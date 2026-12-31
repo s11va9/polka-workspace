@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#demo"><strong>Запустить демо</strong></a> &nbsp;·&nbsp; <a href="docs/guides/server.ru.md">Установить для команды</a> &nbsp;·&nbsp; <a href="docs/guides/index.ru.md">Документация</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Что в выпуске</a>
+  <a href="#demo"><strong>Запустить демо</strong></a> &nbsp;·&nbsp; <a href="docs/guides/pulse.ru.md">Скриншоты</a> &nbsp;·&nbsp; <a href="docs/guides/server.ru.md">Установить для команды</a> &nbsp;·&nbsp; <a href="docs/guides/index.ru.md">Документация</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Что в выпуске</a>
 </p>
 
 > **Бета 1 · Для пилота внутри компании**  
